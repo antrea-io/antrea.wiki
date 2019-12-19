@@ -1,5 +1,38 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# December 18, 2019
+
+## Minutes
+
+* Review of 0.2.0 release issues
+  - network policy fixes have all been merged -> named port support still missing (not v0.2.0), currently ignoring named ports in Network Policy rules (i.e. traffic not allowed)
+  - CLI moved to next release (only command supported in current PR is "version")
+  - more tunnel types, stale CRDs removed (fix) -> no tracking issue, mention it in CHANGELOG
+  - promoting features: monitoring CRDs to Beta, Network Policy support stays in beta until all conformance tests pass, connectivity stays in beta (many small changes were made to the OVS pipeline since last release)
+  - target Thursday for the release (make sure we have run all conformance tests)
+* Plan release 0.3.0
+  - CLI support with some useful commands
+  - No-encap mode: priority for some cloud-providers (e.g. AKS) - needs to talk about this offline (e.g. mailing list)
+  - IPsec support
+  - Any Prometheus integration?
+  - Delete all artifacts created by Antrea when it is deleted from the cluster
+  - Named port support?
+* Tentative release date for 0.3.0 is Jan 22nd
+* Prometheus integration
+  - architecture: have the controller be a central collector of have each agent report metrics?
+  - try to keep it separate from the core Antrea code as much as possible
+  - use Prometheus for more "static" data and commit to supporting that for 0.3.0, investigate what to do for more dynamic data (use Prometheus, another collector, ...)
+  - possible steps: 1) define metrics we want to expose & investigate endpoint discovery, 2) define a framework to export highly dynamic metrics, 3) troubleshooting: how to integrate the rest of the work we are planning with Prometheus / other visibility and open-tracing tools
+  - Kobi (@ksamoray) to drive this
+* Named port support for 0.3.0: when a named port corresponds to different port values for different pods, significant amount of work in Antrea
+* Integrating with cloud providers: maybe some changes required to Antrea core, need some additional work for each cloud provider
+* In the process of getting a proposal for the website ready, will share with the team soon
+* Postpone having versioned documentation as part of the Github directory structure until 1.0 release
+* Next meeting after the holidays
+
+## Recording
+[Antrea Community Meeting 12/18/2019](https://www.youtube.com/watch?v=IJGTYOKT6N4)
+
 # December 11, 2019
 
 ## Minutes
