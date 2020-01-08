@@ -1,5 +1,17 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# January 8, 2020
+
+## Minutes
+
+* Walkthrough of [NoEncapsulation proposal](https://docs.google.com/document/d/1y0P-BZ63-JqALZjPPONXNJdIlnyWJhOGHjd4OLA0hDA/edit#) by Su (@suwang48404)
+* Meeting next week (Jan 15) is maintained
+  - Cody will present project boards for Antrea and his proposal to streamline issue triage
+  - Review open issues for 0.3.0 release
+
+## Recording
+[Antrea Community Meeting 01/08/2020](https://www.youtube.com/watch?v=J4mHCdhmt1g)
+
 # December 18, 2019
 
 ## Minutes
