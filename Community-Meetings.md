@@ -1,5 +1,31 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# January 15, 2020
+
+## Minutes
+
+* Review open issues for 0.3.0 release
+  - leaning towards postponing [Prometheus integration](https://github.com/vmware-tanzu/antrea/issues/236) and [NoEncap mode](https://github.com/vmware-tanzu/antrea/issues/237)
+  - Kobi to update Prometheus issue with design doc / status update
+  - we tagged a few other bug fixes for 0.3.0 release
+  - any features graduated to Beta / GA?
+    - Octant support was improved by Mengdie since last release, and Tong provided some “third-party” feedback; let’s target  Beta status for next release (v0.4.0)
+* Salvatore’s proposal to have Antrea be a supported networker for OpenShift 4, which some people may ask for
+  - may want to have a conversation with RedHat later to officially support Antrea in the open source code (like OVN)
+  - Yasen: what would be the differentiator for Antrea?
+  - Salvatore to open an issue to track this
+* Ongoing work by Salvatore on dual-stack support
+  - large chunks of the IPAM code need to be updated
+  - also changes to CNI client, Network Policy code
+  - kube-proxy has to be in IPVS mode
+  - ongoing process, but slow
+* Antrea vs other CNIs: Cody has some comparison data
+* VMware has been running some scale tests for Antrea in the lab, results may be available publicly in the future
+* Cody will present his Antrea project boards at the next community meeting (January 22nd)
+
+## Recording
+[Antrea Community Meeting 01/15/2020](https://www.youtube.com/watch?v=AHXa0amOeMw)
+
 # January 8, 2020
 
 ## Minutes
