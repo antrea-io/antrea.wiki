@@ -1,5 +1,27 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# January 22, 2020
+
+## Minutes
+
+* Proposed modifications to the development process: https://github.com/McCodeman/antrea/tree/project-management/docs/dev-process
+  - Lifecyle of issues / PRs, new labels for the Antrea repository, ...
+  - Motivation:
+    - fairly young project but we want to grow fast in the upcoming year; there will be a lot of parallel work - this should give us more visibility into how the project is progressing
+    - more formality => better transparency and higher velocity
+  - Cody will be responsible for making sure that issues / PRs are correctly triaged / labeled
+  - Code freeze a week before release? not needed yet, will revisit in the future
+  - Do we want to formalize how people can submit proposals; we currently use Google Docs but nothing has been formalized - seems like an okay place to start and we can revisit later
+* Review open issues for 0.3.0 release
+  - no useful antctl command can be run out-of-cluster and no available user-facing documentation: antctl binaries will not be shipped as part of the 0.3.0 release
+  - IPsec: Jianjun has an opened [PR](https://github.com/vmware-tanzu/antrea/pull/329) (approved) to limit the tunnel type to GRE, will open a new PR for documentation but maybe after the release
+  - Prometheus: opened [PR](https://github.com/vmware-tanzu/antrea/pull/321) ready for review - pushed out to 0.4.0
+* Need to review licenses of Antrea dependencies: Cody will look into it
+* Named Port support update: some opened PRs, ongoing conformance testing
+
+## Recording
+[Antrea Community Meeting 01/22/2020](https://www.youtube.com/watch?v=pHFKqh2KJJo)
+
 # January 15, 2020
 
 ## Minutes
