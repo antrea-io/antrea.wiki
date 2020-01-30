@@ -1,5 +1,30 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# January 29, 2020
+
+## Minutes
+
+* Review Cody’s [draft](https://github.com/McCodeman/toc/blob/antrea/proposals/antrea.adoc) for request for Antrea to be included as CNCF sandbox project
+  - Inspired by Harbor’s proposal
+  - We can also look at Contour’s proposal, which was presented at the last CNCF SIG Network meeting
+  - Salvatore has a concern that the document uses terminology specific to Antrea without defining it - Cody plans to add pointer to more detailed ROADMAP.md
+* Review open issues
+  - [#345](https://github.com/vmware-tanzu/antrea/issues/345): Cody will point to an example -> Open Source License file will be required by some orgs consuming the project and by CNCF
+  - Antrea cleanup: Antonin will address Jianjun's feedback
+  - Prometheus: no new progress
+    - current changes focus on enabling Antrea to report metrics to Prometheus, we don't have a comprehensive list of metrics we want to expose; Cody can provide feedback
+  - Publicly-accessible log servers for Jenkins CI
+    - if we get accepted into CNCF, we can request some CI resources and move to public cloud
+    - VMware IT request still pending to expose a public log server for current Jenkins testbed
+  - "No-encap" support: high probability that it will be 0.4.0
+* Come up with a compatibility matrix that we can publish with each release: K8s versions, OSes, cloud providers, ...; Cody will come up with a proposal and this should be published starting with 0.4.0
+* Bug scrub
+* Antrea website proof is ready, link will be posted on Antrea Slack channel for feedback
+* Cody will open some issues requesting additional documentation for some specific deployment modes; would like performance numbers to be available as well
+
+## Recording
+[Antrea Community Meeting 01/29/2020](https://www.youtube.com/watch?v=b-4xhgGfaIc)
+
 # January 22, 2020
 
 ## Minutes
