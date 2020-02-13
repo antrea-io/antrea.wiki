@@ -1,5 +1,33 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# February 12, 2020
+
+## Minutes
+
+* Review open issues for 0.4.0 milestone
+  - [#253](https://github.com/vmware-tanzu/antrea/issues/253): ongoing effort to move testbeds to VMC (VMware on AWS) so that the Jenkins UI is publicly accessible
+  - Named port still on track for release (with all community tests passing)
+  - [#323](https://github.com/vmware-tanzu/antrea/issues/323): @weiqiangt has a fix ready, will be included in release
+  - [#355](https://github.com/vmware-tanzu/antrea/issues/355): fix ready but @antoninbas is investigating why new e2e test (to test the feature) is failing in CI (it is passing on local cluster)
+  - Prometheus: no new progress
+  - Cody made some progress on license file generation tool - should be able to open a PR this week
+  - [#347](https://github.com/vmware-tanzu/antrea/pull/347): documentation updates for issue / PR workflow and labels almost ready to merge
+  - Website has been merged into a branch, ongoing some final adjustments before making it into master
+  - Compatibility version matrix: some ongoing work
+* Several small ["good first issues"](https://github.com/vmware-tanzu/antrea/labels/good%20first%20issue) have been opened to try to attract external contributors
+* Multus integration: use Antrea only for primary IP or for secondary IPs as well? [#368](https://github.com/vmware-tanzu/antrea/issues/368) needs more information from submitter.
+* [#374](https://github.com/vmware-tanzu/antrea/issues/374): STT kernel module is not part of upstream kernel (OVS needs to be built from source)
+  - does STT really provide a performance benefit?
+  - if no, maybe we should just drop STT "support"; if yes, then we should update documentation with instructions on how to enable STT
+* [#379](https://github.com/vmware-tanzu/antrea/issues/379): ongoing process to improve the upstream network policy tests
+* 2 open PRs for Windows support
+  - CI system does not include a Windows K8s testbed at the moment
+  - let's use a "windows" feature branch and submit patches against it; merge the feature branch into master once it is complete and we have the ability to test the code in CI
+* Moving to a bi-weekly cadence for meetings; will plan 0.5.0 at the next meeting
+
+## Recording
+[Antrea Community Meeting 02/12/2020](https://www.youtube.com/watch?v=frn5Y50iPyQ)
+
 # January 29, 2020
 
 ## Minutes
