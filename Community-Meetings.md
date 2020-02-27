@@ -1,5 +1,31 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# February 26, 2020
+
+## Minutes
+
+* NoEncap support merged in for 0.4.0, investigating support for managed K8s services of public clouds
+* Prometheus patch is still a work in progress; as a community we need to define which metrics are important
+  - Is it at all possible to display some Prometheus metrics in Octant? Octant probably not suited to display time series.
+* IPsec regression in 0.4.0
+  - Suspect that IPsec broken after moving from port-based to flow-based tunnels
+  - Not captured in CI because of improper cleanup: the agent does not handle tunnel type changes correctly and traffic goes on the un-encrypted tunnel
+  - Jianjun will work on a fix and we can consider a bug fix release
+* Review of open issues for 0.5.0
+  - Let’s try to start using the `lifecycle/active` label when an issue is actively being worked-on
+  - Windows support unlikely to be ready for 0.5.0
+    - Cody to create an epic to track individual sub-tasks for Windows support, so that we can have a timeline
+  - Antrea support on Windows depends on OVS CloudBase changes (https://github.com/cloudbase/ovs)
+    - Should we push for these changes to be merged upstream?
+    - Don’t want to hinder our ability to move forward with Windows support
+* At Kubecon we will have the opportunity to demonstrate Antrea at the VMware booth: send demo ideas to Cody
+* Network Policy upstream testing initiative: Jay has an open PR that needs review, question is where to host it until it gets accepted upstream
+* Antrea lighting talk at Rejekts in Amsterdam: https://cfp.cloud-native.rejekts.io/cloud-native-rejekts-eu-2020/talk/QQZY3D/
+* There will be a community meeting next week so that Jay can present the upstream Network Policy work
+
+## Recording
+[Antrea Community Meeting 02/26/2020](https://www.youtube.com/watch?v=-puwn46jDYY)
+
 # February 12, 2020
 
 ## Minutes
