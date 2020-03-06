@@ -1,5 +1,33 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# March 4, 2020
+
+## Minutes
+
+* Jay presented the ongoing "netpol" (new Network Policy testing framework) work
+  - DSL to quickly and easily define new test cases (Network Policy definition and expected reachability matrix)
+  - Runs fast, tests are concise and easy to understand
+  - Long-term goal is to move everything upstream - how far should we go before then (in terms of framework / improvements / test cases)?
+  - Stop running it as a Job, run it as a Pod and exit 0/1 for success/failure
+  - Other upstream tests can benefit from this approach (network e2e tests, other e2e tests?)
+  - Jay will present at k8s sig-network meeting (03/05)
+  - Upstream feedback for the KEP:
+    - Similar project called [illuminatio](https://github.com/inovex/illuminatio)
+    - Make sure that the tests work the same no matter in which order "objects" are created (Pods, Network Policies, Labels, ...) - too many combinations to test them all but maybe we can isolate a few interesting scenarios
+  - Illuminatio implements some fuzz testing: test Network Policies present in the cluster by generating test cases
+  - There is a shell script (hack/netpol/test-kind.sh)
+  - Feature parity with upstream tests? Not yet (missing CIDR test and a few others), but about 80-90% of them; we also keep adding tests upstream which increases the gap :)
+  - Next steps: keep coming up with ideas and pushing them to hack/ or hardening the current stuff?
+    - Solve the scale test problem before we harden the current code - we know this is a required case and we don't know how to solve it yet
+    - See https://github.com/vmware-tanzu/antrea/issues/464
+  - Add new `area/` label to Github for netpol issues
+* New issue for implementing kube-proxy in OVS: https://github.com/vmware-tanzu/antrea/issues/463
+  - Salvatore and Kobi have been thinking about this already - they will join forces with Quan and others
+* Antrea community meeting is maintained next week (03/11)
+
+## Recording
+[Antrea Community Meeting 03/04/2020](https://www.youtube.com/watch?v=PCJvTRl-_uA)
+
 # February 26, 2020
 
 ## Minutes
