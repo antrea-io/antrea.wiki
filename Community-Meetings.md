@@ -1,5 +1,31 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# March 11, 2020
+
+## Minutes
+* Review open issues for 0.5.0 release
+  - [#361](https://github.com/vmware-tanzu/antrea/issues/361): this needs to be resolved for 0.5.0, which will be aligned with K8s release 1.18 (March 25th); waiting to hear back from assignee
+  - Prometheus patches: code reviews are needed for patches [#322](https://github.com/vmware-tanzu/antrea/pull/322), [#325](https://github.com/vmware-tanzu/antrea/pull/325) and [#446](https://github.com/vmware-tanzu/antrea/pull/446)
+  - [#494](https://github.com/vmware-tanzu/antrea/issues/494): Namespace deletion issue; Quan has a workaround for upgrading the YAML when API resources have changed
+    - we need to review apimachinery guidelines for future upgrades
+  - [#312](https://github.com/vmware-tanzu/antrea/issues/312): publish antctl binaries as part of 0.5.0 release; Antonin will review available antctl commands available and determine whether the binaries should be included in the release (depends on whether some useful commands can be run out of cluster).
+    - documentation needed for antctl ([#337](https://github.com/vmware-tanzu/antrea/issues/337))!
+  - => all open issues on target for 0.5.0
+* Public cloud update: EKS (AWS) support should be ready for 0.5.0
+* Windows update: lots of progress in feature branch; able to run some e2e tests; need to setup CI; still using OVS CloudBase (no progress to report for upstream)
+* Website update:
+  - website is all ready to go
+  - there was a lot of activity recently around VMware Tanzu, so Cody was waiting for the right time to do the launch to maximize impact
+  - also working on blog posts for performance + internal VMware Antrea deployment
+* Antrea community meeting time slot currently conflicts with monthly Calico community meeting
+  - we are leaning towards changing the time from 9am to 10am PST, but can also consider another day of the week
+  - need to check for conflicts with other meetings in the K8s space
+  - no meeting next week 
+
+## Recording
+**The hosts forgot to start the recording at the beginning of the meeting, so we only have a very short recording for this meeting.**
+[Antrea Community Meeting 03/11/2020](https://www.youtube.com/watch?v=0rxGogobfvk)
+
 # March 4, 2020
 
 ## Minutes
