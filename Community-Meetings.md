@@ -1,5 +1,35 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+# March 25, 2020
+
+## Minutes
+* v0.5.0 status update:
+  - Prometheus PRs still in-review, pushing it back to v0.6.0
+  - [Antrea cleanup PR](https://github.com/vmware-tanzu/antrea/issues/181), no progress to report, pushing it back to v0.6.0
+  - Update to Go 1.14 - not important for release, keep it open for now as it is a good first issue
+* v0.6.0
+  - Windows support: still missing CI pipeline and installation process
+  - According to Cody, there are some more urgent features (SNAT, IPAM, policy tiering), which are hurting Antrea adoption and should be targeted for the June time frame
+    - Issues need to be created for these features
+  - Missing stability features: "support-bundle" and log collection (e.g. with syslog)
+    - Relying on container logs is not ideal (no log persistence when a container restarts)
+    - [crash-diagnostics](https://github.com/vmware-tanzu/crash-diagnostics) is to collect information in a cluster for troubleshooting, it's not a log streaming / collection system
+    - Antrea core code should be agnostic to the log collection system (syslog, fluentd, ...), but we should have a reference integration with some popular open-source stack like EFK (ElasticSearch + Fluentd + Kibana), e.g. in the form of a reference operator, with documentation, configuration, etc
+    - Support bundle: what the user intended (configuration) + Antrea state snapshot + all logs available
+    - Action items for v0.6.0? reference integration with EFK for log collection / analysis + prototype support-bundle with antctl (crash-diagnostics may be out of the picture because of SSH access requirement to each Node) - for both items, more detailed PRD is required.
+* Antrea support on ARM architectures
+  - See Antonin's [slides](https://docs.google.com/presentation/d/1RSpyJLPpD8Sj9KL8zBqmFS0MgkYQx0JbrJNZ7Gb-QJg/edit?usp=sharing)
+  - K8s itself has issues on arm due to lack of testing
+    - many issues reported on slow arm devices (e.g. https://github.com/kubernetes/kubeadm/issues/1380), means it could be difficult to use emulation (qemu) for CI testing
+    - use x86 for control-plane node and arm only for workers (cannot use Kind cluster), which would be the typical use case
+  - According to Cody, this is available in Calico but not widely used
+  - According to Cody, we should try to tackle this for the end of the year, but not a priority for the summer time frame
+  - continue the discussion on Github / Slack
+* Re-scheduling Antrea community meeting
+  - conflict with Calico monthly community meeting
+  - more than half of the Antrea active contributors are based in China and they should be able to participate in the meetings
+  - => let's take it to the Slack channel
+
 # March 11, 2020
 
 ## Minutes
