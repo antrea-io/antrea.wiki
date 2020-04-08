@@ -1,5 +1,26 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
+[YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
+
+# April 8, 2020
+
+## Minutes
+* Reschedule of the community meeting based on poll results:
+  - single meeting (no rotation), Monday 9PM PST - Tuesday 4AM GMT
+  - no conflict with K8s contributor calendar
+  - AI(Salvatore): update meeting time in README
+* Using DDLog in the Antrea Controller for NetworkPolicy computation
+  - see Antonin's [slides](https://drive.google.com/open?id=1V1fMQ7VQaFPp-AO1aXbYC-fPoKPwo0gC)
+  - a few things that still need to be figured out:
+    - is NetworkPolicy computation the bottleneck, or is it actually the distribution to agents? if it's the latter, then some minor differences in computation time between the DDLog and native implementation are insignificant
+    - how much additional complexity do we expect in the future (e.g. with NetworkPolicy tiers)? - more complexity could justify a move to DDLog
+    - can DDLog help us support more features, such as connectivity queries?
+  - DDLog is used internally at VMware for some more complex projects
+  - additional optimizations can be done (e.g. in the Go <-> DDLog interface), but these represent a large engineering effort that is only justified if we commit to DDLog for Antrea
+
+## Recording
+[Antrea Community Meeting 04/08/2020](https://youtu.be/oz6OLTHO1jA)
+
 # March 25, 2020
 
 ## Minutes
@@ -30,6 +51,9 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
   - more than half of the Antrea active contributors are based in China and they should be able to participate in the meetings
   - => let's take it to the Slack channel
 
+## Recording
+[Antrea Community Meeting 03/25/2020](https://www.youtube.com/watch?v=YvVidJBy5P4)
+
 # March 11, 2020
 
 ## Minutes
@@ -54,6 +78,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 ## Recording
 **The hosts forgot to start the recording at the beginning of the meeting, so we only have a very short recording for this meeting.**
+
 [Antrea Community Meeting 03/11/2020](https://www.youtube.com/watch?v=0rxGogobfvk)
 
 # March 4, 2020
