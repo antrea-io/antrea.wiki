@@ -9,14 +9,14 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
   - single meeting (no rotation), Monday 9PM PST - Tuesday 4AM GMT
   - no conflict with K8s contributor calendar
   - AI(Salvatore): update meeting time in README
-* Using DDLog in the Antrea Controller for NetworkPolicy computation
+* Using DDlog in the Antrea Controller for NetworkPolicy computation
   - see Antonin's [slides](https://drive.google.com/open?id=1V1fMQ7VQaFPp-AO1aXbYC-fPoKPwo0gC)
   - a few things that still need to be figured out:
-    - is NetworkPolicy computation the bottleneck, or is it actually the distribution to agents? if it's the latter, then some minor differences in computation time between the DDLog and native implementation are insignificant
-    - how much additional complexity do we expect in the future (e.g. with NetworkPolicy tiers)? - more complexity could justify a move to DDLog
-    - can DDLog help us support more features, such as connectivity queries?
-  - DDLog is used internally at VMware for some more complex projects
-  - additional optimizations can be done (e.g. in the Go <-> DDLog interface), but these represent a large engineering effort that is only justified if we commit to DDLog for Antrea
+    - is NetworkPolicy computation the bottleneck, or is it actually the distribution to agents? if it's the latter, then some minor differences in computation time between the DDlog and native implementation are insignificant
+    - how much additional complexity do we expect in the future (e.g. with NetworkPolicy tiers)? - more complexity could justify a move to DDlog
+    - can DDlog help us support more features, such as connectivity queries?
+  - DDlog is used internally at VMware for some more complex projects
+  - additional optimizations can be done (e.g. in the Go <-> DDlog interface), but these represent a large engineering effort that is only justified if we commit to DDlog for Antrea
 
 ## Recording
 [Antrea Community Meeting 04/08/2020](https://youtu.be/oz6OLTHO1jA)
