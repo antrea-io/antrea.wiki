@@ -2,6 +2,28 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
 
+# April 20, 2020
+
+## Minutes
+* Cluster-scope Network Policy proposal by Abhishek: https://docs.google.com/document/d/1l-1P5sNKzUo3Zxf5Qfl6oQCWY8TYPOTdIwe9mfppqLg/edit?usp=sharing
+  - Motivations:
+    - K8s Network Policies are namespace-scoped, so having a cluster-wide policy requires replication
+    - Upstream changes are slow, but eventually we would like to have a standardized API instead of relying on an Antrea-specific CRD
+    - No notion of policy tiering / priorities for policies that can be created by different roles
+    - Ability to select other kind of workloads besides Pods (e.g. Nodes, external entities such as VMs)
+  - Other open-source CNIs have the same kind of CRD, we have experience at VMware for NSX
+  - Does the idea of supporting service selectors conflict with service mesh policies (e.g. Istio)?
+    - This is still at layer 4 and is meant to complement K8s Network Policies
+  - How fast are Network Policies enforced?
+    - It applies to existing Pods but (at least in the case of Antrea) it only applies to new connections (existing connections are not affected because of how we use conntrack to skip checks for established connections). This is also the case for standard K8s Network Policies: just an API specification and there is no mandate on how they should be implemented, and as far as we know other CNIs (e.g. Calico) implement them in the same way (using conntrack).
+  - For port lists in rules, we could consider supporting port ranges, for convenience
+  - The document needs to clarify how rules between different categories (with different priorities) interact
+  - Add concrete use cases / user stories to document
+  - More detailed presentation later about Status (plan to expose byte / packet counters as CRD statuses)
+
+## Recording
+[Antrea Community Meeting 04/20/2020](https://youtu.be/Q2rUlSdzpI0)
+
 # April 8, 2020
 
 ## Minutes
