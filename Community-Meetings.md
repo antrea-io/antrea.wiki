@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
 
+# May 4, 2020
+
+## Minutes
+* Moshe walked us through his hardware offload [proposal](https://docs.google.com/document/d/10mVvOaauFRfJRFWskeCnTW1wQSQYQA2Ix_LOOIiExkU/edit#heading=h.hzgdz5n9jmiv)
+  - Topology manager is used to ensure that VF net device and CPU are on the same NUMA
+  - OVS supports 2 offload mechanisms (DPDK rte_flow / TC flower): the proposal covers Kernel offload (using TC flower offload)
+  - Full offload model: either all actions can be offloaded, or it will be handled in software
+  - Recirculation should be ok: connection tracking + encap / decap
+  - Right now we can only test Pod-to-Pod traffic, since Antrea still relies on kube-proxy for Service traffic
+  - This approach should be applicable to other vendors as well. Other vendors besides Mellanox may be able to support full offload, including connection tracking.
+  - Goal on Mellanox side is to be able to offload 1M+ flows to hardware.
+  - Mellanox willing to help out with the CI by providing and hosting a testbed that we can integrate in our public CI infrastructure.
+  - Moshe will include documentation about the requirements (OVS, Multus, etc) and the necessary configuration steps as part of his PR
+  - You choose which Pods need to be accelerated in the Pod spec, you can have a mix of accelerated and non-accelerated Pods.
+  - Going to take a while to make sure that Pod-to-Pod traffic is fully supported: need to ensure there are no gaps in upstream OVS / Linux Kernel code (a few months needed?).
+* Questions on NetworkPolicy proposal from last week
+  - Ability to sandwich K8s NetworkPolicies between Antrea Cluster/Namespaced NetworkPolicies: common enterprise use case. All K8s NetworkPolicies should be relegated to a Default tier (lowest priority) as one block. Need ability to define relative ordering between K8s NetworkPoliciees and Antrea NetworkPolicies in that Default Tier.
+  - Need to abide by K8s isolated Pod behavior: if a K8s NetworkPolicy selects a namespace, and only allows egress TCP traffic from port 80, all other egress traffic from this namespace should be "denied", and there is no possibility to override that in a lower priority Antrea NetworkPolicy. These lower priority policies can only be used to deny more traffic.
+  - Can we unify `externalEntitySelector` and `podSelector`?
+    - Cloud-native metadata can be automatically translated to K8s labels (possibly namespaces to avoid clashed) by code importing inventory.
+    - The rationale for having both `externalEntitySelector` and `podSelector` was that when Antrea NetworkPolicies are only consumed in the context of K8s, we wanted the fields to be pretty much the same as for K8s NetworkPolicies. We could have a 3rd field `endpointSelector` to select across all endpoints (external and Pods)?
+  - Proposed Status field for NetworkPolicy CRDs: these are typically used to reflect current status and not to expose time series values. What is the value of including counters? Can’t we achieve the same thing with Prometheus metrics? Quan is still working on this proposal, we can review at a later time.
+    - AI(@abhiraut): schedule an extra meeting this week for further discussions on Antrea NetworkPolicies.
+
+## Recording
+[Antrea Community Meeting 05/04/2020](https://youtu.be/cZ3KvAY-p4M)
+
 # April 20, 2020
 
 ## Minutes
