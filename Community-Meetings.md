@@ -2,6 +2,51 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
 
+# May 18, 2020
+
+## Minutes
+* Update on ClusterNetworkPolicy [proposal](https://docs.google.com/document/d/1l-1P5sNKzUo3Zxf5Qfl6oQCWY8TYPOTdIwe9mfppqLg/edit?usp=sharing)
+  - K8s Network Policies will be considered part of the lower-priority category ("default" category), but the user can also create Antrea Cluster Network Policies within that same category.
+  - Add "from" field to egress rules and "to" field to ingress rules.
+    - As a consequence, the ingress and egress section in the ClusterNetworkPolicy CRD definition will use the same struct type
+    - Not P0 feature
+    - Not really useful for "in-cluster" policies which are applied to Pods: makes more sense for policies applied to Nodes / external entities
+    - At first, CRD validation will ensure that the new fields are always empty, and will reject the object otherwise (before it gets to the Antrea controller).
+  - Ability to set AppliedTo on a rule basis (and override the policy field): probably a nice-to-have, but no specific use case in mind as of now, so could be added incrementally later
+  - Refer to [design doc](https://docs.google.com/document/d/1l-1P5sNKzUo3Zxf5Qfl6oQCWY8TYPOTdIwe9mfppqLg/edit?usp=sharing) for implementation roadmap and feature priority
+* Discussion on API subgroup naming for Antrea-specific policy CRDs
+  - All these CRDs could go under a "security" subgroup?
+  - Could have "monitoring" and "troubleshooting" subgroups for other CRDs
+  - Let's punt this discussion to a future meeting to give people time to think about this
+* Flow exporter [design](https://docs.google.com/document/d/1Bfh4bEJYTLdoXdE2hG8gqRBK0Zg2TCAZpVbbvCWo7qk/edit?usp=sharing)
+  - Should flow exporter be part of the antrea-agent process / container?
+    - For simplicity's sake, can be run in a separate container in the future
+  - Is there a plan to support flow filtering so that we only export flows specified by the user (e.g. flows from certain Pod)?
+    - At the moment plan is to export information about all the flows going through the OVS bridge, but we can extend that in the future.
+  - What is the performance impact on the node?
+    - Plan is to run some benchmarks after we take a first stab at the implementation.
+  - Flow information access? How do we restrict it in the context of multi tenancy?
+    - Srikar will think about this angle and RBAC implications
+  - Why poll the conntrack module for the implementation?
+    - Provides visibility into reverse traffic (counters)
+    - Bad performance of OVS IPFix
+    - We can embed NetworkPolicy information
+  - Are there other flows that we are interested in that are not committed to conntrack?
+    - At the moment we commit all connections as part of Network Policy implementation.
+  - With the current proposal we are missing L7 information, maybe something we want to consider in the future.
+  - K8s context information will be added to the IPFix records (e.g. Pod information) so that the UI can display in terms of K8s objects.
+  - To limit the amount of traffic, plan is to poll conntrack flows every 5-10s, export every couple of minutes.
+  - Flow logging in calico enterprise: see section labeled "Flow Logs with Workload Metadata" [here](https://www.tigera.io/tigera-products/calico-enterprise); is there anything there that we wouldn't be able to support with this proposal? Ability to classify workloads?
+  - Flow information compression / aggregation: may be worth looking into this to avoid generating too much data
+    - Should it be done at the exporter / aggregator / collector?
+  - Sensitive to port scanning / SYN flood attacks?
+    - Only send information about established connections, unanswered SYNs can be exposed as a separate metric
+  - How does the UI scale with the size of the cluster and the number of connections?
+    - Needs to be benchmarked
+
+## Recording
+[Antrea Community Meeting 05/18/2020](https://youtu.be/U03kuVHAeF8)
+
 # May 4, 2020
 
 ## Minutes
