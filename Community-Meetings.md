@@ -2,6 +2,25 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
 
+# June 1, 2020
+
+## Minutes
+* Service Cluster IP access ("kube-proxy" functionality) implemented with OVS: presentation and demo by Weiqiang
+  - Generating ICMP host / port unreachable messages like kube-proxy with iptables for invalid Service IPs / ports ? not implemented at this time but will look into it
+  - For NodePort support, we will still rely on kube-proxy for now
+  - Documentation status? there is an available Google doc, will share after the meeting; we should also update the OVS pipeline documentation with new flows and tables as it is a useful document for new contributors
+  - We use OpenFlow groups for endpoint selection (for now, equal weights for all endpoints but later we can support topology awareness, annotations for weight specification, ...)
+* Flow-tracing presentation and demonstration by Ran
+  - Is it possible to map the rule ID in output (CRD status) to specific K8s NetworkPolicy? work in progress
+  - Support for Service ClusterIP traffic? it is dependent on ClusterIP implementation in OVS
+  - Traceflow requests install temporary flows in the OVS bridge.
+  - What happens when multiple traceflow requests are performed concurrently? We can have up to 15 traceflows running at the same time.
+    - Need to think about RBAC for traceflow and rate-limiting.
+* Cody would like to set aside some time (10-15 minutes) in each community meeting to have an open forum for new users to ask any questions they may have about the project
+
+## Recording
+[Antrea Community Meeting 06/01/2020](https://youtu.be/DTN9L5XKIAI)
+
 # May 18, 2020
 
 ## Minutes
