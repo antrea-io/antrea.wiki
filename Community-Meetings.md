@@ -2,6 +2,30 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
 
+# June 15, 2020
+
+## Minutes
+* First release [retrospective](https://funretro.io/publicboard/01xelqbiPbg3AhUeQawzDxMQpcQ2/f96bee4f-d8bc-4192-9e97-813855c16aa2) (may not be a permanent link)
+  - Feedback around testing: flaky tests are making life harder for contributors
+  - Consider reducing our release cadence (4 weeks -> 6 weeks)
+  - We will have more retrospectives in the future (for each release?)
+  - Let’s add the most "popular" items to the agenda for future meetings
+* Antrea ClusterNetworkPolicy Agent-side design by Yang
+  - See [slides](https://docs.google.com/presentation/d/1ARpN3F4xyqwFDNXhj26WVJwZjb2xECv6J3vg-JAFruk/edit?usp=sharing)
+  - Why float values for priorities? Ensures that the user is always able to insert new rules between 2 existing rules, without updating existing priorities themselves
+  - Priority zones can have 130 priorities: thanks to these zones we have a more reasonable boundary on how many rules we have to shuffle when inserting a new one
+  - Easy to adjust the design in the future without impacting the user (antrea-agent restart when doing update will just re-organize flows)
+  - Typical scale according to Cody: 4-5 tiers; 65K rules should be sufficient but we may want to be able to balance between tiers / zones - as a reminder the limit applies at the Node level, not at the cluster level, so 65K may be more than enough
+  - When introducing RBAC, multiple rules spread across multiple namespaces may share the same priority values, so some priority zones may become too packed - size of priority zones may need to be dynamic
+  - Ability to mix and match Antrea-native Namespaced Network Policies with Cluster Network Policies? exact evaluation order yet to be determined
+  - Shuffling the flows (changing the priority) will not impact existing connections; we may want to ensure that OVS counters are preserved though, which may not be the case for the current implementation (Yang to verify)
+  - Until we have a UI for ordering policies, user will need to be aware of all existing priority values
+* Next meeting
+  - AVI team may talk about their proposal for ingress NodePort policies
+
+## Recording
+[Antrea Community Meeting 06/15/2020](https://youtu.be/bnRrXpc8Yjg)
+
 # June 1, 2020
 
 ## Minutes
