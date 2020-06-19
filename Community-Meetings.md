@@ -29,7 +29,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 # June 1, 2020
 
 ## Minutes
-* Service Cluster IP access ("kube-proxy" functionality) implemented with OVS: presentation and demo by Weiqiang
+* Service Cluster IP access ("kube-proxy" functionality) implemented with OVS: [presentation](https://drive.google.com/file/d/1IL6zdDYZuQZklBOz1MKKZifmbi7XWTXL/view?usp=sharing) and demo by Weiqiang
   - Generating ICMP host / port unreachable messages like kube-proxy with iptables for invalid Service IPs / ports ? not implemented at this time but will look into it
   - For NodePort support, we will still rely on kube-proxy for now
   - Documentation status? there is an available Google doc, will share after the meeting; we should also update the OVS pipeline documentation with new flows and tables as it is a useful document for new contributors
