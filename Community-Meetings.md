@@ -27,6 +27,8 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 * Zoom protection: maintainers and Cody will review options
 
 ## Recording
+**The meeting was "Zoom-bombed" and as a result we had to edit-out 2 minutes of the footage to avoid uploading profanities. We apologize to the attendees and the presenter.**
+
 [Antrea Community Meeting 06/29/2020](https://youtu.be/G5gW1Nw52TU)
 
 # June 15, 2020
