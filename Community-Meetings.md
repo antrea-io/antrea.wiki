@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
 
+# June 29, 2020
+
+## Minutes
+* Release update
+  - 3 major features coming in this release
+    - Default tunnel type update from VXLAN to Geneve: impacts users in case of upgrade, no change in overlay MTU
+    - Default gw name change, no impact on Nodes in existing clusters
+* NodePortLocal proposal [presentation](https://docs.google.com/document/d/1YuaJ8I6KroA1d2Fwupnrzft1NT0iG3rLe4rnxysIzXE/edit) by Sudipta Biswas:
+  - Main goal is to allow external Load Balancers to provide connectivity to Pods, bypassing limitations of NodePort and kube-proxy
+  - No Pod annotations required, Antrea Agent publishes a CRD that can be consumed by the external Load Balancer (includes Pod to host port mapping)
+  - How does it relate externalTrafficPolicy=Local for NodePort services? Still depends on kube-proxy and still has some limitations. Sudipta will get back to us and provide a detailed comparison between the 2.
+  - Sudipta will create a “proposal” issue in the Antrea repository as a next step.
+  - A performance comparison with a traditional external Load Balancer using NodePort may be useful, but probably time-consuming
+  - Session affinity cannot be achieved with NodePort Services, because the external Load Balancer may use a Virtual IP (VIP) as the source IP. The same VIP will be used by many clients, so Session affinity will cause poor load-balancing. With NodePortLocal, the Load Balancer is in charge of controlling Session affinity.
+  - What’s the plan for testing this as part of the Antrea e2e test suite? Sudipta to come up with a plan.
+  - Would be good to include diagrams in the design doc to show the different traffic paths for NodePortLocal vs "traditional" use case(s).
+* Documentation for Antrea ("Antrea the hard way")
+  - Some detailed document about Antrea works and how it uses OVS. Sometimes that can be consumed when trying to troubleshoot Antrea operations.
+  - [Architecture document](https://github.com/vmware-tanzu/antrea/blob/master/docs/architecture.md) and [OVS pipeline document](https://github.com/vmware-tanzu/antrea/blob/master/docs/ovs-pipeline.md) are good places to start
+  - https://github.com/vmware-tanzu/antrea/issues/883
+  - Cody will look at some options, and especially with respect to how Antrea compares to "routed" CNIs like Calico
+* NetworkPolicy v2: Cody, Jay, Abhishek will give an update at the next meeting regarding the discussions happening in sig-network; the Antrea community could provide useful feedback
+* Zoom protection: maintainers and Cody will review options
+
+## Recording
+[Antrea Community Meeting 06/29/2020](https://youtu.be/G5gW1Nw52TU)
+
 # June 15, 2020
 
 ## Minutes
