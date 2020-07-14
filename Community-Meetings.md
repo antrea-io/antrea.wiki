@@ -2,6 +2,41 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
 
+# July 13, 2020
+
+## Minutes
+* IPv6 dual-stack support - see [design doc](https://docs.google.com/document/d/1ufIwWeopZRaNKQNXhXx3sU89YloWztlk2oMMBzQdk28/edit#)
+  - Current proposal only discusses dual-stack case, but it should be possible to use IPv6-only as well
+  - Current proposal only covers "encap"-mode, routing may be difficult in "no-encap" mode, Wenying will look into this
+  - Is Node IPAM common among other CNIs for IPv6? Not sure, but Node IPAM will work fine with IPv6. Static addresses still seem to be preferred for IPv6.
+  - For NetworkPolicy implementation for IPv6, no changes should be required on the Controller side
+  - Need to make sure that new NetworkPolicy CRDs (e.g. ClusterNetworkPolicy) are not affected, or make the necessary changes if needed
+  - Some changes required for Service Load Balancing support in OVS, but not too much
+  - One challenge is no-SNAT support. Is there any value in using no-SNAT along with "encap"-mode? Unlikely, need to look into this
+  - Impact on encapsulation protocols of IPv6 support? For dual-stack, we need to support encapsulating both v4 and v6 traffic.
+  - Support for fully routed topologies: is it ever Antrea's responsibility to program the underlay or advertise routes?
+  - Routing differences between v4 and v6: can SLAAC be leveraged for IPv6? With SLAAC the endpoint auto-configures its address but this is not a way to program routes in the network fabric
+  - The only changes needed in Antrea with static IPv6 address are support for Neighbor Discovery and link-local address support in spoof-guard; for container solutions it seems that IPAM doesn't leverage SLAAC, static address allocation is used
+  - A related issue is that in K8s the Node internal IP is either an IPv4 or an IPv6 address
+    - https://github.com/kubernetes/kubernetes/issues/91940
+    - dual-stack Nodes is a requirement in K8s for dual stack Pod networking
+    - having single stack Nodes can break some things (e.g. hostNetwork Pods in Services?)
+  - Quick discussion about the CI pipeline for IPv6
+    - Kind supports IPv6
+    - unsure whether VMC (vSphere on AWS, used for CI) supports IPv6, need to investigate; if no support, may look into using a difference public cloud solution
+    - private lab (fallback solution + Windows) does not support IPv6 in the underlay
+* IPFIX flow export demo - watch the recording!
+  - Does not resolve IP (to Pod name) for Pods scheduled on remote Nodes for now, will be done in a central flow aggregator
+  - Have to provide configuration file to configure dashboards, they are being checked-in into Antrea repo
+  - We can add Pod labels in IPFIX records as well
+  - Can we add extra metadata about network policies (e.g. "unprotected" flow vs explicitly-allowed flow?). We should be able to do that, will have more information when more progress is made with the implementation; plan is to use conntrack label to include network policy information in the IPFIX records (no label means unprotected flow?)
+  - Selectively exporting flows (e.g. from a specific namespace)? We can filter at the collector, should we support filtering at the agent as well? Could be used to reduce the amount of traffic to the collector.
+    - could be configured using some CRD API
+
+## Recording
+
+[Antrea Community Meeting 07/13/2020](https://youtu.be/XmSoFoujoWw)
+
 # June 29, 2020
 
 ## Minutes
