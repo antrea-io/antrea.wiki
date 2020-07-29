@@ -18,7 +18,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
   - Not using the CRD status field (original plan) for scalability reasons.
   - Agent reports incremental updates to the stats; if no change we can omit sending an update for this policy.
   - With the current proposal (incremental updates), antrea-agent / antrea-ovs container restarts will lead to some gaps when traffic is not taken into account.
-* Performance evaluation of Antrea Proxy, presented by Quan
+* Performance evaluation of Antrea Proxy, presented by Quan - [results](https://docs.google.com/spreadsheets/d/1UNnS2NrhoWhfX0Sh-hYqO4v8AQ68CEZymBw98MeLH5s/edit?usp=sharing)
   - Antrea Proxy performs consistently better than Antrea + kube-proxy (iptables), but the difference is more significant for the intra-Node traffic case
   - kube-proxy (iptables) performance degrades with the number of Services (linear search), may not be the case with IPVS
 * Enabling Antrea Proxy by default on Linux (v0.9.0?)
