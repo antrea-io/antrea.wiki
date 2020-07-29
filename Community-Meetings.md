@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
 
+# July 27, 2020
+
+## Minutes
+* "antctl query", a command-line tool to inspect Network Policies, presented by Jake Sokol - [#974](https://github.com/vmware-tanzu/antrea/issues/974)
+  - For a given endpoint (at the moment endpoint == Pod), "antctl query" will show the *full* list of policies that "select" the Pod (either the policy is applied to the Pod or the Pod is selected by ingress / egress rules).
+  - It is implemented with a HTTP API: antctl queries the controller which computes the response using the state it stores. A new "Pod reference" index was needed for the controller in-memory stores, so that we can perform lookups using the Pod Namespace+Name; small memory overhead (20%?) incurred because of the index (see numbers in the [#974](https://github.com/vmware-tanzu/antrea/issues/974) issue).
+  - Can this tool or its design be leveraged by other CNIs?
+    - The tool leverages state that is already computed and stored by the Antrea Controller, which made the implementation quite simple
+    - A generic tool could have been built for K8s Network Policies, the tool would be simpler than the Antrea Controller as a whole, but more complex that the work we did on top of the Controller to support this feature
+    - "antctl query" should also support Antrea-specific policies (CNPs, ANPs)
+    - In theory, we could have a Controller "analyzer" mode, where one can run the Antrea Controller + antctl, without deploying the Agent DaemonSet. Then "antctl query" could work even in a cluster where Antrea is not the CNI.
+  - Jake will open the corresponding PR within the next couple of days.
+* Support for Network Policy metrics, presented by Quan - [#985](https://github.com/vmware-tanzu/antrea/issues/985)
+  - Not using the CRD status field (original plan) for scalability reasons.
+  - Agent reports incremental updates to the stats; if no change we can omit sending an update for this policy.
+  - With the current proposal (incremental updates), antrea-agent / antrea-ovs container restarts will lead to some gaps when traffic is not taken into account.
+* Performance evaluation of Antrea Proxy, presented by Quan
+  - Antrea Proxy performs consistently better than Antrea + kube-proxy (iptables), but the difference is more significant for the intra-Node traffic case
+  - kube-proxy (iptables) performance degrades with the number of Services (linear search), may not be the case with IPVS
+* Enabling Antrea Proxy by default on Linux (v0.9.0?)
+  - VMware plans on running some scale tests with Antrea Proxy enabled, will update community with results
+  - If there is any feedback (good or bad) regarding the Antrea Proxy feature, please share it with us so we can make an informed decision about making Antrea Proxy the default in Antrea v0.9.0
+
+## Recording
+
+[Antrea Community Meeting 07/27/2020](https://youtu.be/qMKCAKyMtSA)
+
 # July 13, 2020
 
 ## Minutes
