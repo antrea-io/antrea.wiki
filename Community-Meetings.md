@@ -1,6 +1,6 @@
 Agenda, Minutes & Recordings for Antrea Community Meetings
 
-[YouTube Playlist](https://www.youtube.com/playlist?list=PLH5zTfQ3otSA6EOYDNb-MvcQRXACdCbQw)
+[YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
 # August 10, 2020
 
