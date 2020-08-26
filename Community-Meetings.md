@@ -2,6 +2,41 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 24, 2020
+
+## Minutes
+* Next meeting will be on Monday 31st (US) to avoid a large gap because of Labor Day
+* Update about upstream work around NetworkPolicy v2 (update by Cody)
+  - Effort started by Jay Vyas (VMware) about 2 months ago
+  - Temporary repository until we move to sig-network: https://github.com/jayunit100/network-policy-subproject
+  - Subproject agenda: https://docs.google.com/document/d/1AtWQy2fNa4qXRag9cCp5_HsefD7bxKe3ea2RPn8jnSs/edit#
+  - Meeting schedule: Mondays at 13:00 PST — https://zoom.us/j/96264742248
+  - Focus of the NetworkPolicy v2 discussions
+    - extend the NetworkPolicy API beyond just a developer-centric API localized to a single Namespace
+    - cluster administrator persona: ability to apply cluster-wide policies
+    - other personas: network administrator, compliance, ...
+  - Many user stories submitted, which have been weighted / prioritized based on multiple criteria (is it API-related / in-scope, does it improve usability, etc.)
+  - User stories and "KEP"-like document (with goals, non-goals, deliverables) can be found here: https://github.com/jayunit100/network-policy-subproject
+  - Cody is in the process of organizing user stories in that repository
+  - Questions:
+    - Is there a plan to facilitate migration from NetworkPolicy v1 to v2? New resources (e.g. CNP) do not have an equivalent in the v1 API. Whether a new, non-backwards compatible, API is needed for existing developer-centric policies has not been decided yet. Abhishek and others are reviewing user stories to determine which ones can be satisfied by extending the current API, and which ones require a v2 API. If a new v2 API is introduced for namespaced / developer-centric policies, plan is to include a tool in deliverables that would migrate from old API to new API.
+    - Can new user stories be submitted? Yes, open a new issue in the repository. A user story is strongly recommended for new proposals, or it's unlikely to be taken into consideration.
+* [API group renaming](https://github.com/vmware-tanzu/antrea/issues/1122)
+  - As new features / APIs are introduced, we would like to revisit existing API groups to make them "future-proof" and ensure logically-related APIs are grouped together
+  - Cannot use "internal" for Controller <-> Agent API because of Go restrictions
+    - top contenders are "impl" and "controlplane"; consensus seems to be for "controlplane"
+  - Questions:
+    - "ops", "clusterinformation", "system", "metrics" seem related: what's the rationale for keeping them separate? "metrics" is usually kept separate in K8s, APIService and CRDs cannot share an API group (for routing in the K8s apiserver)
+* Antrea Openshift operator - [design proposal](https://docs.google.com/document/d/1OzvzN4kSf24e7oHo6eXuFLsb_9nFgO7ntgIT7jfwKG0/edit?usp=sharing) presented by Danting
+  - Questions:
+    - Convention in Openshift is to have a dedicated Namespace for the operator, should we do this for Antrea or is there any reason to keep using `kube-system`? Danting is investigating if a dedicated Namespace can be used (may require code changes in Antrea?).
+    - Are we planning to use an operator-based installation outside of Openshift? Priority is Openshift right now as it is a requirement for certification; based on this experience we may consider using the operator for other types of clusters, e.g. bare-metal.
+    - Currently Antrea Pods have to be restarted when configuration changes, see issue [#723](https://github.com/vmware-tanzu/antrea/issues/723).
+
+## Recording
+
+[Antrea Community Meeting 08/24/2020](https://youtu.be/CON156dCX18)
+
 # August 10, 2020
 
 ## Minutes
