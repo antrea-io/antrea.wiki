@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 31, 2020
+
+## Minutes
+* Enabling AntreaProxy by default in v0.10.0?
+  - Weiqiang ran some benchmarks with a large number of Services: with 2,000 services, the increase in memory consumption in the Agent is 50MB when enabling AntreaProxy
+  - Comparison with kube-proxy?
+  - AntreaProxy is *required* for all traffic modes other than encap, but still disabled by default for encap mode, which is a bit confusing
+  - We are still gathering data about performance at scale
+* In v0.9, we support 5 static tiers for Antrea NetworkPolicies. In v0.10, we will introduce support for user-defined tiers. How do we handle the upgrade?
+  - Do we try to provide backward-compatibility by having the Antrea Controller create 5 CRDs corresponding to the existing 5 static tiers on startup? Do we create a single CRD for the default tier (currently called `Application`)? Or do we choose not to create any tier automatically on startup?
+  - Analogy with [PriorityClass](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass): K8s ships with 2 existing PiorityClasses (`system-cluster-critical` and `system-node-critical`). They cannot be deleted / modified.
+  - Negative performance implications? Even if we have 5 tiers created by default, that does not mean the OVS pipeline will have 5 extra tables (and thus extra lookups for each SYN packet): we use one table for the `Default` / `Application` tier, and another table for other tiers. Dedicated table for `Default` tier because that's where we expect most policies to be created.
+  - As the community converges towards a standard multi-tier network policy model, it would be good to align the Antrea tiers to that model
+  - Having default tiers is good for documentation / examples, and should be helpful for most users
+  - **Decision is to create the 5 tier CRDs by default: they all can be deleted / modified by the user except for the `Default` / `Application` tier CRD, which will be read-only.**
+  - The default (lowest priority) tier is currently called `Application`. Do we want to change the name? Extra work if we want to rename it to something like `Default` while preserving backwards-compatibility.
+  - Tier priorities will be integer values (in the 0-255 range). "Static" tier CRDs will be assigned values in that range, with some gap for users to insert new tiers.
+* Support for `EndpointSlices` in AntreaProxy
+  - `EndpointSlices` are enabled by default in K8s 1.19, will be GA in K8s 1.20
+  - Weiqiang will look into supporting them in AntreaProxy for v0.11
+  - https://github.com/vmware-tanzu/antrea/issues/1164
+* What's the best way to let the community know about the next meeting (disrupted schedule because of Labor Day)? Salvatore to check if a calendar invite can be sent
+
+## Recording
+
+[Antrea Community Meeting 08/31/2020](https://youtu.be/-IZg7XsR8P8)
+
 # August 24, 2020
 
 ## Minutes
