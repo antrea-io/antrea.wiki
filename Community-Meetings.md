@@ -2,6 +2,35 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# September 14, 2020
+
+## Minutes
+* Support for audit logging for Antrea Network Policies - [presentation](https://docs.google.com/presentation/d/19L7BjSHO1G1AVIHHEHVHmLRheo6_zInlV_0hgaoZhNc/edit?usp=sharing) by Qiyue
+  - The rate limiter that is used in the agent, does it drop packets or queue them if the rate limit is exceeded? rate limiter should sit in front of the queue and drop packets
+  - Suggestions to improve logs:
+    - convert IP addresses to Pod reference (namespace/name); what would be the feasibility (maybe only for local Pods) & cost of doing this conversion?
+    - change log header: remove source information, use a more accurate timestamp (with ms value) & include time zone
+    - include more NetworkPolicy attributes: tier name
+    - include more packet attributes, e.g. packet size
+    - include more packet header information, e.g. transport port (may require additional parsing of the controller packet in the agent)
+  - Is there an estimate of the overhead of logging?
+  - Log format: should we aim for more compact logs, or include the name of each field (e.g. "SRC", "DEST")? Impact on performance?
+  - Should the logs be included in the support bundle? Not really useful for diagnosing issues with Antrea, plan is to not include them by default
+  - Plan to support syslog? Could be convenient for users, let's see what would be required exactly on the Antrea side
+* API group changes
+  - https://github.com/vmware-tanzu/antrea/issues/1250
+  - Issue with Antrea v0.9.3: if cluster is large and agents are updated using a RollingUpdate, update from previous version can take a long time, during which NetworkPolicy enforcement will be disrupted
+  - Proposal is to serve both API versions in the next release to avoid this issue: as long as Controller is upgraded first, it will support both "old" and "new" Agents; when using the default YAML, Controller should be updated at the beginning (along with the first Agent)
+  - We need to document our API deprecation policy
+  - We have some very basic upgrade tests from N-2 (v0.7.2) and N-1 (v0.8.2) using Kind, but we may want to have more comprehensive tests using Jenkins (run the full conformance test suite)
+  - Moving forward, when resources need to be deleted during update (e.g. APIService), the Antrea Controller will take care of it
+* Revisit short names for Antrea Network Policies for consistency
+  - Abhishek to create an issue to summarize the discussion ---> https://github.com/vmware-tanzu/antrea/issues/1253
+
+## Recording
+
+[Antrea Community Meeting 09/14/2020](https://youtu.be/vKB-x7YIz6M)
+
 # August 31, 2020
 
 ## Minutes
