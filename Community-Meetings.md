@@ -22,7 +22,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 ## Recording
 
-[TODO]()
+[Antrea Community Meeting 09/28/2020](https://youtu.be/VOieFxJpt-4)
 
 # September 14, 2020
 
