@@ -2,6 +2,28 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# September 21, 2020
+
+## Minutes
+
+* Support for `antctl query endpoint` "out-of-cluster"?
+  - see https://github.com/vmware-tanzu/antrea/issues/1137
+  - currently we use an HTTP handler in the Controller apiserver; using the command requires exec'ing into the Controller Pod; we want to be able to run the command anywhere by providing the correct kubeconfig
+  - requirements: handle HTTPS, use a versioned API
+  - multiple solutions: 1) use existing "controlplane" API and implement the functionality client-side, 2) introduce new API group (cannot use "ops" as it is used by CRDs, 3) introduce new API in "controlplane" API group
+  - do we need this to be in a new *public* API group (as opposed to "controlplane" which we usually consider *internal*) in case the API could be consumed by clients besides antctl (maybe third-party clients)
+    - is "controlplane" really *internal*, we now realize it may be used by other projects to integrate with the Antrea Controller?
+  - solution 3) seems like a good compromise; we can move the API to another group in the future if needed
+* We need to auto-generate documentation for Antrea APIs to obtain a passing CII badge
+  - see https://github.com/vmware-tanzu/antrea/issues/989 and https://github.com/vmware-tanzu/antrea/issues/1287
+  - why is the CII badge important? general indicator of the health of an OSS project, something that the CNCF may look at, may be important to some users looking for a CNI
+  - want to generate docs for both CRDs and APIServices
+  - if anyone wants to recommend a tool, please comment in the issue
+
+## Recording
+
+[TODO]()
+
 # September 14, 2020
 
 ## Minutes
