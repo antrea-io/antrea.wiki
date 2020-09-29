@@ -2,7 +2,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
-# September 21, 2020
+# September 28, 2020
 
 ## Minutes
 
