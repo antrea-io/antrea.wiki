@@ -2,6 +2,38 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# October 12, 2020
+
+## Minutes
+
+* Requirements for NFV/CNF and how they could be addressed in Antrea
+  - requirements: multiple interfaces per Pod, dynamic virtual network creation, traffic steering / service function chaining (same Node or across Nodes)
+  - multi-interface support, with or without Multus? some claims were made that 1) Multus may consume too may resources for edge deployments and 2) some specific use cases may not be easy with Multus (we need more concrete data to assess this)
+  - VNF uses cases require multiple isolated networks to provide in-cluster connectivity (similar to Network Service Mesh?), with low-latency
+  - Multus is already "supported" by Antrea: we don't do anything special; Multus supports Antrea like any other CNI plugin; we have tested & documented Antrea + Multus
+  - single OVS bridge or different bridges for the different networks? No right or wrong way, multiple bridges may be easier to work with
+  - need to be able to enforce K8s NetworkPolicies on secondary network interfaces; open-question: how to apply NetworkPolicies to specific Pod interfaces (as opposed to only the primary interface or all interfaces)? maybe this limits us to Antrea-native policies
+  - do we need to consider integrating some subset of OVN functions?
+  - multi-interface support: start with Multus to accommodate CNF use case, CRD alternative in case of resource limitations
+  - AF_XDP / DPDK to provide high-performance datapath for CNFs; which one to prioritize? (better performance with DPDP, better portability with AF_XDP)
+  - AI: more information to be provided in the Github issue, with pros/cons for alternate solutions
+* IPAM support in Antrea for EKS integration (Antrea as primary CNI for EKS)
+  - currently we use CNI chaining and Antrea just does NetworkPolicy enforcement; AWS VPC CNI limits the number of Pod IPs per Node, so there is a push for us to work as primary CNI in EKS
+  - EKS does not enable the NodeIPAM controller so we need an alternative solution
+  - current idea is to port NodeIPAM controller to Antrea (run it in the antrea-controller Pod) since one subnet per Node will work fine for EKS
+  - using NodeIPAM controller as library (https://github.com/vmware-tanzu/antrea/pull/1342) => 2 issues: 30% increase in binary size (60MB -> 90MB), messy Go dependency management (wasn't designed to be used as a library)
+  - consensus seems to be to replicate NodeIPAM controller functionality in Antrea Controller (we can copy the code) and we can evolve the code in the future to accommodate for advanced use cases
+  - can run as a separate binary in a separate container
+  - no persistent state required: when controller starts, iterate through Nodes to see which subnets have been allocated
+  - we can test this functionality in EKS or in a regular "kubeadm" cluster (by disabling NodeIPAM controller)
+* Update on upstream NetworkPolicy activities
+  - 3 user stories are promoted to KEPs: port ranges, namespace selection by name (as an alternative to label selection), cluster-scope network policies
+  - some push for FQDN-based NetworkPolicies (supported in Cilium) - we need to have an implementation plan for this in Antrea
+
+## Recording
+
+[Antrea Community Meeting 10/12/2020](https://youtu.be/0_Pw0ecwtSs)
+
 # September 28, 2020
 
 ## Minutes
