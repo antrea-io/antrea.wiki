@@ -2,6 +2,30 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# October 26, 2020
+
+## Minutes
+
+* Proposal for a baseline policy Tier to support enforcing Antrea-native policies with a lower priority than K8s policies - [design doc](https://docs.google.com/document/d/11VrDIoLiY33iRCv8RaETeTqlpfZZGNLevpvzzH160V8/edit#)
+  - If no policy in baseline tier, no change in behavior
+  - Does it only make sense to have "deny" rules in the baseline tier? It seems that the only reason to include "allow" rules in the baseline tier is if someone wants to allow traffic that is implicitly denied by a K8s NetworkPolicy ("isolated" Pod behavior), but that would essentially "break" K8s NetworkPolicies for app developers.
+  - Do we need to support more the one baseline tier? Probably not if we only have deny rules...
+  - A separate issue is we want to be able to express: "allow traffic within a namespace, deny cross-namespace traffic" as a baseline behavior
+  - An alternative is to have a cluster-wide configuration parameter (default-deny / default-allow / enable within namespace only); it seems that it may cover most use cases that we know of today, but the semantics are more limited than with a baseline tier
+  - Users will still not be able to create a Tier with a priority value > default tier, but they can create policies in the "static" baseline Tier
+* Sorting NetworkPolicies based on Tier + Priority - [Issue #1388](https://github.com/vmware-tanzu/antrea/issues/1388)
+  - We are planning to have a mutating web-hook to auto-generate policy rule names, so the same web-hook could also compute an "effective priority" numerical value that could be used for sorting policy resources with kubectl
+  - Maybe this is something that we should provide in antctl instead of going out of our way to provide this support in kubectl
+* Antrea operator demo - [slides](https://docs.google.com/presentation/d/1y3TbnLVZimaFsdowJ_InzXv5orh4T_aav8m3Ylr_xy0/edit?usp=sharing)
+  - Do we have a way to clean-up Antrea: remove Antrea K8s resources but also undo all configuration changes made on the Nodes (e.g. iptables)? Maybe not the responsibility of an Openshift operator
+  - Each version of the operator supports a specific version of Antrea
+  - Antrea Openshift operator will be hosted in a separate Github repository, but are there some generic functions / building blocks that can be provided as part of the Antrea repo?
+  - We can clean-up the code and ensure the operator can be used on other platforms besides Openshift
+
+## Recording
+
+[Antrea Community Meeting 10/26/2020](https://youtu.be/RCLglZG6DY4)
+
 # October 12, 2020
 
 ## Minutes
