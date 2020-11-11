@@ -2,6 +2,26 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 9, 2020
+
+## Minutes
+
+* NodePort implementation in AntreaProxy (kube-proxy replacement) - [design doc](https://docs.google.com/document/d/196XsLQHEJM1BVRovpaSrnZxxg3beZ8x8fsJ9CFmqzws/edit?usp=sharing)
+  - targeted for v0.12
+  - 2 successive DNAT operations (on the host to link local address, then in OVS to the Service backend); any negative impact on latency?
+  - not tested with IPv6 yet, but should work fine
+  - can kube-proxy be removed / does it *need* to be removed ? so far it has been tested with kube-proxy running simultaneously, need to test without kube-proxy; to remove kube-proxy we may need additional iptables rules for Node -> ClusterIP traffic
+  - should be easy to have the same support on Windows (maybe easier, since on Windows the physical interface is moved to the OVS bridge)
+  - should we install flows to handle Pod -> NodePort traffic (local Node's IP) in OVS directly?
+  - demo
+* Docker rate limiting on pull is starting to impact CI jobs - VMware has provisioned a public Harbor Docker registry for VMware projects that we can use for Antrea CI
+  - not planning to update the Antrea manifests yet to use the new registry, something we should consider
+* Steven Wong offering to lead a release retrospective at the 12/07 meeting
+
+## Recording
+
+[Antrea Community Meeting 11/09/2020](https://youtu.be/7o3g_8-LVyQ)
+
 # October 26, 2020
 
 ## Minutes
