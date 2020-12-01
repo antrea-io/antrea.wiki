@@ -2,6 +2,37 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 23, 2020
+
+## Minutes
+
+* Intel folks could not attend; CNF follow-up presentation deferred top next meeting.
+* Kobi provided intro on IPAM proposal to remove dependency on the k8s NodeIPAMController & potentially support more "advanced" use cases
+  - example use cases: support smaller CIDRs, per-Namespace CIDR allocation
+  - use case of per-Namespace CIDR allocation set aside for now as it would be a significant departure from the current design
+  - current focus: start from a smaller CIDR, and allocate new CIDRs to the Node as needed
+  - impact on the Antrea Agent design: current design assumes that the gateway is assigned a single IP; routing between local Pods (same Node) within different subnets instead of just L2 switching
+  - always have some buffer (available IPs) in each Agent in case of transient connectivity issues to the Controller (which will manage IPAM)
+  - Agents request / release CIDRs through the Controller; need to handle Agent / Node failures to reclaim IPs
+  - the per-Namespace subnet use case probably makes more sense with routable Pod support (for policies enforced by the underlying network)
+  - AI: Kobi to publish the proposal on Github
+* Marcus Schiesser (Glasnostic) provided an overview of how they’re leveraging Antrea
+  - they have a working CNF on raw socket with Antrea 0.11: a CNF Pod intercepts all traffic using OF flows and controls all traffic (policy enforcement, QoS)
+  - problem is performance: they’re interested in DPDK and will therefore seek how to contribute to the current proposal on Github
+  - they would like to see this running Kubernetes 1.15; Antrea now only supports 1.16 onwards (code should support 1.15, but YAML manifests target >= 1.16 to avoid deprecation warnings about older APIs in recent clusters)
+  - AI: Marcus to follow-up on Github
+* Jay had questions about AntreaProxy & kube-proxy on Windows
+  - both need to run simultaneously
+  - rules are implemented on both but will never be hit twice by any traffic flow
+  - is there interest in replacing rancher/wins with something similar to the upstream [csi-proxy](https://github.com/kubernetes-csi/csi-proxy), to improve security by reducing potential attack surface (only gives access to specific Windows functions on the host)?
+  - kube-proxy will no longer be required (on both Windows & Linux) starting with Antrea v0.13 or v0.14
+* Some requests to consider having meetings at a more friendly time for the US east coast
+  - will have discussion on Slack
+
+## Recording
+
+[Antrea Community Meeting 11/23/2020](https://youtu.be/yET4XCTI2M4)
+
 # November 9, 2020
 
 ## Minutes
