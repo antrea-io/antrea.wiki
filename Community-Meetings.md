@@ -2,6 +2,30 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 7, 2020
+
+## Minutes
+
+* CNF and SFC (Service Function Chaining) support with Antrea - slides coming soon
+  - main components: multi-interface support, dynamic network and service chain definition using CRDs, SR-IOV
+  - dependency on global IPAM mechanism to allocate IP addresses to CNFs (Antrea Controller or third-party?)
+  - when defining a network CR, subnet is provided as part of the spec; subnet allocation could eventually be automated in the future
+  - Pod annotations are used to request dynamic interfaces; will look into using the same API as Multus
+  - overlay network is used across Nodes; any protocol (Geneve / VXLAN) will be supported; when using Geneve additional features can be supported (e.g. for telemetry)
+  - as traffic goes through the service chain, the IP header does not go through any rewrite
+  - initially, single SFC support for a given left provider network; in later phase multiple SFCs using a traffic classifier to steer flows to the correct SFC
+  - can a "nested" service function have multiple instances? how does load-balancing happen? MAC address based; design is WIP
+  - will the implementation use the same bridge (br-int) or a dedicated bridge? current POC adds flows to the same bridge; need to investigate potential benefits of using a separate bridge for dynamic networks
+  - how to reconcile with Glasnostic use case (all traffic on the default / primary Pod network is captured by a CNF)?
+    - not exactly CNF / SFC - "service insertion" for filtering, traffic shaping
+    - was originally using service mesh / Istio but Glasnostic thinks that should be addressed at L3 / CNI
+    - we could still define a service chain (with single service): classifier sends all Pod traffic to the chain, provider network is the default Pod network
+* Next meeting (12/21/2020) agenda: 30 minute Antrea release retrospective driven by Steven Wong + 30 minute demo of CNF / SFC support
+
+## Recording
+
+[Antrea Community Meeting 12/07/2020](https://youtu.be/Xh4pcbusCas)
+
 # November 23, 2020
 
 ## Minutes
