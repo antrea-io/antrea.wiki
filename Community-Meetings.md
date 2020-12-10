@@ -6,7 +6,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 ## Minutes
 
-* CNF and SFC (Service Function Chaining) support with Antrea - slides coming soon
+* CNF and SFC (Service Function Chaining) support with Antrea - [slides](https://downloads.antrea.io/community/antrea-CNF-SFC-proposal.pptx)
   - main components: multi-interface support, dynamic network and service chain definition using CRDs, SR-IOV
   - dependency on global IPAM mechanism to allocate IP addresses to CNFs (Antrea Controller or third-party?)
   - when defining a network CR, subnet is provided as part of the spec; subnet allocation could eventually be automated in the future
