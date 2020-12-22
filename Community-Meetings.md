@@ -2,6 +2,18 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 21, 2020
+
+## Minutes
+
+* Antrea retrospective for H2 2020, led by Steven Wong
+  - [Antrea Retrospective Voting Capture December 2020](https://user-images.githubusercontent.com/2495809/102857668-b3e69a80-43dd-11eb-8a04-3cb36aac10f8.JPG)
+* Still discussing alternating meeting times vs. adding an "office hours" meeting
+
+## Recording
+
+[Antrea Community Meeting 12/21/2020](https://youtu.be/FTajeYoS9eA)
+
 # December 7, 2020
 
 ## Minutes
