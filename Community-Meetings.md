@@ -674,7 +674,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
   - Prometheus: no new progress
   - Cody made some progress on license file generation tool - should be able to open a PR this week
   - [#347](https://github.com/vmware-tanzu/antrea/pull/347): documentation updates for issue / PR workflow and labels almost ready to merge
-  - Website has been merged into a branch, ongoing some final adjustments before making it into master
+  - Website has been merged into a branch, ongoing some final adjustments before making it into main branch
   - Compatibility version matrix: some ongoing work
 * Several small ["good first issues"](https://github.com/vmware-tanzu/antrea/labels/good%20first%20issue) have been opened to try to attract external contributors
 * Multus integration: use Antrea only for primary IP or for secondary IPs as well? [#368](https://github.com/vmware-tanzu/antrea/issues/368) needs more information from submitter.
@@ -684,7 +684,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 * [#379](https://github.com/vmware-tanzu/antrea/issues/379): ongoing process to improve the upstream network policy tests
 * 2 open PRs for Windows support
   - CI system does not include a Windows K8s testbed at the moment
-  - let's use a "windows" feature branch and submit patches against it; merge the feature branch into master once it is complete and we have the ability to test the code in CI
+  - let's use a "windows" feature branch and submit patches against it; merge the feature branch into main branch once it is complete and we have the ability to test the code in CI
 * Moving to a bi-weekly cadence for meetings; will plan 0.5.0 at the next meeting
 
 ## Recording
