@@ -2,6 +2,27 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 4, 2021
+
+## Minutes
+
+* Happy new year everyone!
+* Next release (0.13) scheduled for mid-February: NodePort support in AntreaProxy, EndpointSlice support in AntreaProxy, NetworkPolicy improvements, IPv6 support for Traceflow, basic IPAM.
+* Additional Windows enhancements:
+  - noEncap support (we have a temporary solution, long-term solution requires a fix in OVS)
+  - containerd support (workaround for 0.13)
+  - remove Hyper-V dependency: support dependent on upstream OVS changes (won't be available until H2 2021)
+* Google doing a PoC of Antrea in GKE
+* We should consider releasing Antrea v1.0 in the first half of this year (0.13 or 0.14 can be candidates)
+  - we are planning to rename APIs from `*.antrea.tanzu.vmware.com` to `*.antrea.io`: this should be done before a v1.0 release
+* Need to open Github issues to discuss API renaming and the potential v1.0 release
+* Additional office hours meeting: idea is to have a few Antrea "experts" attend each session to answer user questions and potentially discuss ideas early before taking them to the community meeting
+  - this idea seems more popular than having a rotating meeting time, which may create confusion
+
+## Recording
+
+[Antrea Community Meeting 01/04/2021](https://youtu.be/l0FIMP43UcI)
+
 # December 21, 2020
 
 ## Minutes
