@@ -2,6 +2,32 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 19, 2021
+
+## Minutes
+
+* Matt Fenwick working on a fuzzer to test NetworkPolicies, there seems to be some disparities across different CNI plugins
+  - see https://github.com/vmware-tanzu/antrea/issues/1761
+* Starting office hours every other Tuesday at 2pm PST (for 1 hour)
+  - Salvatore will update README with this information
+  - Salvatore will start a calendar so people can keep track of meetings across different time zones
+* Service Function Chaining demo from Intel
+  - see earlier [slides](https://downloads.antrea.io/community/antrea-CNF-SFC-proposal.pptx) for detailed proposal
+  - default route is changed in each container to route user traffic to the next function; additional routes to all the "left" networks to route traffic back
+  - currently plan is to handle network / chain CRs at the Antrea Controller (not implemented yet) and generate a Pod annotation with the configuration of secondary network interfaces, which will be consumed by the Agent; may be possible to do everything at the Agent as well
+  - for IPAM, considering several open-source options like [whereabouts](https://github.com/dougbtv/whereabouts)
+  - for the PoC / demo, everything is hardcoded (no CRD controller, no IPAM) and there is no tunneling support
+  - currently programming flows for secondary networks in the same bridge (br-int) as for the primary interface; defining secondary bridges is a more likely long-term solution (separation of concerns, DPDK support)
+  - if SFC CRs are handled by the Antrea Controller, it can take care of 1) creating virtual networks, 2) annotating Pods with the necessary information (for consumption by Agents)
+* New issue on Windows (Pods cannot access Services backed by Node endpoints - in particular the `kubernetes` Service)
+  - https://github.com/vmware-tanzu/antrea/issues/1759
+  - Rui is working on it but may take some time
+  - Jay planning to improve upstream test coverage for Services in Windows
+
+## Recording
+
+[Antrea Community Meeting 01/19/2021](https://youtu.be/O_XUJ5Q2oRY)
+
 # January 4, 2021
 
 ## Minutes
