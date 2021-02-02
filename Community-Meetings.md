@@ -2,6 +2,31 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# February 1, 2021
+
+## Minutes
+
+* Antrea ARM support
+  - Arm64 hardware provided by [OSU OSL](https://osuosl.org/services/aarch64/); used for building and testing Antrea images for arm64 and arm/v7
+  - `antrea/antrea-ubuntu-march` is a Docker manifest with support for amd64, arm64, arm/v7; updated every 6 hours
+  - documentation PR under review
+  - plan is to replace the current "standard" image (`antrea/antrea-ubuntu`) with the march image - v0.14?
+  - currently scripts for building and testing ARM images are hosted in a private Github repo (because of a security issue when using self-hosted CI runners with public Github repos); long term plan is to move them to main Antrea repo
+  - all features are available on ARM
+  - ARM testbed use k3s and all Nodes (including control-plane) are ARM machines
+* Antrea generic operator (not just for OpenShift 4) - see [doc](https://docs.google.com/document/d/1gSih9_B_2XdLok7CWmXz3WCNcXs6lPYCYyP6rNWxe3M/edit?usp=sharing)
+  - interest in defining some common "library" methods in the Antrea repo, that can be leveraged by the operator (e.g. Antrea ConfigMap updates)
+  - could we leverage the operator on Windows to prepare the network environment?
+    - maybe, but still same problem that hostNetwork not supported on Windows
+    - other idea: environment could be configured through the antctl CLI using SSH
+  - Antrea cleanup by the operator not supported yet, maybe could also be a common function hosted in Antrea repo
+* Re-schedule next community meeting because of US Holiday (President’s day) and Chinese New Year
+    - Salvatore will start a conversation on Slack
+
+## Recording
+
+[Antrea Community Meeting 02/01/2021](https://youtu.be/VJLmMScBSe0)
+
 # January 19, 2021
 
 ## Minutes
