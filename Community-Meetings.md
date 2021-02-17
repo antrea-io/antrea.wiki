@@ -2,6 +2,19 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# February 16, 2021
+
+## Minutes
+
+* Very quick meeting because of Lunary New Year holiday and no agenda items
+* Following releases went out last week: v0.13.0, v0.12.1, v0.11.2
+* AI: add link to Slack channel at the end of troubleshooting document
+* AI: investigate whether [ELK license change](https://www.elastic.co/pricing/faq/licensing) affects Antrea flow visualization
+
+## Recording
+
+[Antrea Community Meeting 02/16/2021](https://youtu.be/ItMcQYYL3lg)
+
 # February 1, 2021
 
 ## Minutes
