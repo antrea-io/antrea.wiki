@@ -2,6 +2,31 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# March 1, 2021
+
+## Minutes
+
+* Kube-proxy removal on Linux - [design slides](https://downloads.antrea.io/community/kube-proxy-removal-Linux-design.pdf)
+  - currently the Antrea components depend on ClusterIP functionality to access the K8s API
+    - antrea-agent: needs to connect to the K8s apiserver directly (`kubeAPIServerOverride` configuration parameter); then AntreaProxy can install the necessary flows; then antrea-agent can connect to the Antrea Service (antrea-controller) using ClusterIP
+    - antrea-controller: 2 options - 1) introduce a new configuration parameter (like for antrea-agent) and connect to the K8s apiserver directly, or 2) wait for antrea-agent to finish initializing on the Node (including AntreaProxy), then rely on AntreaProxy to access the K8s API with the ClusterIP
+  - traffic from local host to ClusterIP: is explicitly masquerading the traffic necessary? the source IP determined by the route table should be sufficient - TBD
+  - is stopping kube-proxy a requirement, or will AntreaProxy take precedence?
+    - AntreaProxy rules should take precedence (we use `insert` to add iptables rules)
+    - need to confirm that this assumption holds even when kube-proxy is restarted (does kube-proxy use `insert` as well?) 
+  - concern that we are relying too much on iptables rules to steer packets to OVS
+    - conflicts with our messaging (OVS as the only datapath)
+    - more discrepancies between Linux and Windows: can we do more in OVS?
+  - see detailed issue with open questions - [#1931](https://github.com/vmware-tanzu/antrea/issues/1931)
+* FlowAggreator presentation and demo - [slides](https://downloads.antrea.io/community/flow-aggregator-demo.pdf)
+  - still working on FlowExporter / FlowAggregator support for dual-stack clusters
+  - there is support for both K8s NetworkPolicies and Antrea-native policies
+  - still working on support for deny policy actions in FlowExporter / FlowAggregator; what will the Kibana graphs look like in this case?
+
+## Recording
+
+[Antrea Community Meeting 03/01/2021](https://youtu.be/HUpKKBdbNZ4)
+
 # February 16, 2021
 
 ## Minutes
