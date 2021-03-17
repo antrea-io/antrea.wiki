@@ -2,6 +2,32 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# March 15, 2021
+
+## Minutes
+
+* Review open-items regarding kube-proxy removal on Linux - [slides](https://downloads.antrea.io/community/kube-proxy-removal-Linux-design-2.pdf)
+  - Masquerading is necessary because the source IP is based on the routing decision before iptables mangle (and destination IP rewrite)
+  - ClusterIP with external endpoints (not part of Pod network): when load-balancing at the source OVS, the source IP is rewritten to ensure that the return traffic also goes through OVS and AntreaProxy
+  - Controller can rely on AntreaProxy provided by Agent to access K8s API, no need for new config parameter
+  - It seems that this design will not work in networkPolicyOnly mode, as it assumes that the host gateway interface is assigned an IP address; Hongliang to check and update the design as needed
+* Kube-proxy removal on Windows
+  - parent Github issue: [#1935](https://github.com/vmware-tanzu/antrea/issues/1935)
+  - need to install a route for each ClusterIP for now: is there an equivalent to Linux ipset on Windows to make this more efficient?
+  - could we assume a single "public" interface / IP for the Node to simplify the design?
+    - routes would no longer be needed, as ClusterIP traffic would follow the default route and enter the bridge through the br-int bridge port
+    - the current design is similar to the Linux one, so there is confidence that it "works"
+    - current implementation probably already makes this assumption (SNAT traffic always goes through uplink port)
+    - GKE is investigating using Antrea for Windows support - we should check with them whether it is a valid assumption for their use-case
+  - NodePort support in AntreaProxy on Windows Nodes requires a "userspace Antrea proxy" (different from userspace kube-proxy) for traffic originating from the local host or from a local Pod - see [#1934](https://github.com/vmware-tanzu/antrea/issues/1934)
+    - the purpose is to steer packets with a local destination to the OVS bridge, but it seems there is no easy way to do that unlike on Linux; no WFP support?
+    - not a very common use case, should we just drop it to simplify the initial implementation?
+    - the userspace proxy would also support NodePort traffic coming through a different host interface (different from the OVS uplink)
+
+## Recording
+
+[Antrea Community Meeting 03/15/2021](https://youtu.be/q-mRqq-bn-g)
+
 # March 1, 2021
 
 ## Minutes
