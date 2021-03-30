@@ -2,6 +2,24 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# March 29, 2021
+
+## Minutes
+
+* Presentation of the `reject` action for Antrea-native Network Policies - [slides](https://downloads.antrea.io/community/np-reject-action-presentation.pdf)
+  - Could we implement the reject action in OVS directly instead of using the `controller` action and letting the Antrea Agent craft the reply packet?
+    - May already be possible to transform a TCP SYN packet into a TCP RST packet and send it back to the source Pod
+    - We could follow-up with the OVS team on whether this is possible / what changes would be needed
+  - "DDOS risk" if we do not implement packet-in rate limiting in OVS (using OpenFlow meters objects)
+    - We will document this in the release notes for v1.0
+    - Rate-limiting should be implemented by v1.1
+    - Not specific to the reject action, also affects Network Policy logging
+    - We could mitigate the issue in v1.0 by implementing rate-limiting directly in the AntreaAgent
+
+## Recording
+
+[Antrea Community Meeting 03/29/2021](https://youtu.be/lso1Dg5G9eU)
+
 # March 15, 2021
 
 ## Minutes
