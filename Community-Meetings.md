@@ -2,6 +2,35 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# April 12, 2021
+
+## Minutes
+
+* Antrea v1.0 is out, yeah!
+* At the next meeting, we can discuss the planned improvements to the Egress feature (SNAT IP selection)
+* Some progress on the design of flexible IPAM, which can be discussed at the next Community meeting
+* Antrea-native policies were broken for Windows Nodes pre v1.0 (see [#2050](https://github.com/vmware-tanzu/antrea/issues/2050)); patch will be back-ported to v0.13
+* Antrea operator has been certified for OpenShift, currently in the process of certifying Antrea itself
+  - one requirement for OpenShift is to support clusters running [KubeVirt](https://kubevirt.io/); according to Salvatore there should be no change required in Antrea but we need to pass the tests with KubeVirt
+  - still need to add the Antrea operator to the OperatorHub, for use in OpenShift or other K8s distributions; ongoing work
+  - connectivity issue between Agents and Controller at the moment, maybe an update issue with the antrea-ca ConfigMap
+* Jianjun and Quan presented the Egress feature (Alpha) introduced in Antrea v1.0
+  - see current [documentation](https://github.com/vmware-tanzu/antrea/blob/v1.0.0/docs/feature-gates.md#egress)
+  - why is egress traffic tunneled using the egress IP and not the K8s Node IP (which is used for the regular Pod overlay)?
+    - using the K8s Node IP would require more information to be disseminated to every Node / Agent
+    - also considered adding the egress IP as Geneve tunnel metadata and using the Node IP, but a) it is specific to Geneve, and b) it would require reducing the MTU again
+    - current solution works well to implement failover in the future (similar to what MetalLB does with VIPs): no centralized controller required, we can have distributed leader election for each egress IP
+  - more details about future improvements at the next meeting
+* Progress on replacing iptables with another mechanism (e.g., TC)?
+  - Hongliang is evaluating TC as an alternative, and measuring the performance impact
+  - for ClusterIP traffic redirection from host to OVS (kube-proxy replacement), one idea is to compute the min CIDR for all known ClusterIPs and maintain a single route on the host to redirect traffic matching that CIDR; for NodePort we still need ipset or TC
+  - more information at the next meeting
+  - need to evaluate eBPF as well
+
+## Recording
+
+[Antrea Community Meeting 04/12/2021](https://youtu.be/My7ic2UQ6Ew)
+
 # March 29, 2021
 
 ## Minutes
