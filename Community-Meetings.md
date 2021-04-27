@@ -2,6 +2,30 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# April 26, 2021
+
+## Minutes
+
+* Presentation of the Egress automatic failover proposal by Quan: Github issue [#2128](https://github.com/vmware-tanzu/antrea/issues/2128), slides (link to be posted)
+  - 2 approaches: K8s control plane or Hashicorp memberlist library (used by MetalLB)
+    - neither approach has a dependency on the Antrea Controller
+    - the approach based on the K8s control plane is likely to have much slower failure detection
+  - memberlist provides eventual consistency; it is possible to have an Egress IP assigned to 2 different Nodes for a small window of time, or traffic sent to the wrong Node, but all Nodes should converge pretty rapidly (convergence speed can be tuned using different config knobs, with a trade-off on the amount of traffic generated)
+  - what about having an active and a standby Node for each Egress?
+    - still need to detect failure and perform failover to the standby
+    - in a way with memberlist & consistent hashing, every Node is a possible standby
+    - IP assignment to the new Egress Node after a failure is pretty cheap / quick
+  - how to limit an Egress to a subset of Nodes?
+    - global configuration, per-Egress selector or both?
+    - restricting the pool of Nodes globally can limit the overhead of memberlist
+    - possible use case: Nodes are spread across different subnets, we want to tie an Egress IP to a specific subnet as traffic to that Egress IP will be routed to that subnet by the underlay
+    - introduce additional CRDs for Node pools / Egress IP pools?
+    - continue discussion on Github issue [#2128](https://github.com/vmware-tanzu/antrea/issues/2128)
+
+## Recording
+
+[Antrea Community Meeting 04/26/2021](https://youtu.be/Glh_GyN5bag)
+
 # April 12, 2021
 
 ## Minutes
