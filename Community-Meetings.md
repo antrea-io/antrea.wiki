@@ -6,7 +6,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 ## Minutes
 
-* Presentation of the Egress automatic failover proposal by Quan: Github issue [#2128](https://github.com/vmware-tanzu/antrea/issues/2128), slides (link to be posted)
+* Presentation of the Egress automatic failover proposal by Quan: Github issue [#2128](https://github.com/vmware-tanzu/antrea/issues/2128), [slides](http://downloads.antrea.io/community/egress-failover-proposal.pdf)
   - 2 approaches: K8s control plane or Hashicorp memberlist library (used by MetalLB)
     - neither approach has a dependency on the Antrea Controller
     - the approach based on the K8s control plane is likely to have much slower failure detection
