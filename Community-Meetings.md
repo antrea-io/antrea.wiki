@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 10, 2021
+
+## Minutes
+
+* Antrea was accepted as a CNCF Sandbox project!!!
+  - repository needs to be transferred from the vmware-tanzu Github organization to the antrea-io Github organization
+  - VMware CLA will be removed from repository and replaced with the CNCF CLA or DCO
+  - see onboarding issue: https://github.com/cncf/toc/issues/650
+* Transferring repository to the antrea-io Github organization; see [#2154](https://github.com/vmware-tanzu/antrea/issues/2154)
+  - most disruptive item on the onboarding TODO list
+  - Github will forward HTTP request; nothing should break in contributors' local dev environment (they may get a notification from `git` to update their remote)
+  - any impact on CI? not sure
+* Use a vanity URL / import path for the Antrea Go module? see [#2154](https://github.com/vmware-tanzu/antrea/issues/2154)
+  - many other cloud-native projects use them; no other CNI project?
+  - decision is to use a vanity import path: `antrea.io/antrea`
+* Automating website generation
+  - quite a bit of manual work to do for each Antrea release at the moment
+  - not possible (or at least not straightforward) for contributors to submit PRs to modify the website source (source is hosted on a separate branch in the Antrea repository)
+  - 2 options:
+    - have the website source in the "main" branch of the Antrea Github repository: this can cause considerable growth to the repository size over time, especially if binary artifacts needs to be checked-in
+    - now that we are going to have our own Github organization, we can have a dedicated repository for the website like many other projects: should we move the documentation to the new repo?
+  - AI(antoninbas): open Github issue with a proposal
+
+## Recording
+
+[Antrea Community Meeting 05/10/2021](https://youtu.be/-BySf2mg9d4)
+
 # April 26, 2021
 
 ## Minutes
