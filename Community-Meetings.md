@@ -2,6 +2,23 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 24, 2021
+
+## Minutes
+
+* Design proposal for [WireGuard](https://www.wireguard.com/) support in Antrea, by Xu Liu
+  - Github issue [#2204](https://github.com/antrea-io/antrea/issues/2204)
+  - [Design doc](https://docs.google.com/document/d/1nZSJPnbHeCxvhWDrAP2l0Zpv-wwg6pacOCgL9kH7Ds0/edit?usp=sharing)
+  - Better throughput than with IPsec, but higher latency
+  - With or without overlay?
+    - WireGuard already creates a UDP tunnel to route encrypted traffic between Nodes, which decreases the MTU. If we use WireGuard in addition to a Geneve / VXLAN tunnel, it will decrease the MTU further and potentially impact performance. Based on benchmarks it seems that performance is slightly impacted (what's the actual number?).
+    - What would be the advantage of using an overlay? Some features (Traceflow / Egress / ?) may be impacted when using a WireGuard tunnel. Using a Geneve overlay may help with supporting these features. For example, if using a WireGuard tunnel to send traffic to an Egress Node, it may be hard to map the tunnel to the Egress IP (whereas it is trivial with OVS, which lets us retrieve the tunnel destination IP and use it as the SNAT Egress IP). This requires further, per-feature investigation.
+  - We need feedback from enterprise users about WireGuard. This is a fairly recent technology (requires a recent Kernel version) and there is a latency cost.
+
+## Recording
+
+[Antrea Community Meeting 05/24/2021](https://youtu.be/1gnNd3vMcp4)
+
 # May 10, 2021
 
 ## Minutes
