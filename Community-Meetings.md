@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# June 7, 2021
+
+## Minutes
+
+* Starting with Antrea v1.3, there will be a feature freeze period of one week before each release
+  - only bug fixes can be merged into the release branch, no new features
+  - let's see if this can help facilitate the release process (avoid having too many code reviews and merges at the last minute) and ensure that we can release on time
+  - see [#2223](https://github.com/antrea-io/antrea/issues/2223)
+* Progress on Egress failover feature
+  - API change to support Egress IP pools and support binding each IP pool to specific Nodes (or all Nodes by default); see [#2236](https://github.com/antrea-io/antrea/pull/2236)
+  - discussion about making the NodeSelector field mandatory (empty selector means "select all") or optional (meaning of null?)
+
+## Recording
+
+[Antrea Community Meeting 06/07/2021](https://youtu.be/OEIFs923FpE)
+
 # May 24, 2021
 
 ## Minutes
