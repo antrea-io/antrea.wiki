@@ -2,6 +2,25 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# June 21, 2021
+
+## Minutes
+
+* Multicast support in Antrea - [proposal slides](https://downloads.antrea.io/community/multicast-design.pdf)
+  - Even for control-plane based solution, multicast traffic may be broadcast to all Nodes when using noEncap mode (could depend on exact implementation)
+  - Most common-use case seems to be having a multicast source outside of the cluster with Pods as clients, or a multicast source inside the cluster with external clients
+    - we are also aware of use cases where source and client are Pods (encap mode)
+  - Consider the [IGMPproxy](https://github.com/pali/igmpproxy) daemon as a simpler alternative to other multicast routers such as mrouted
+    - IGMPproxy uses purely IGMP and acts as a proxy between the local Antrea OVS bridge and the underlay network
+  - In encap mode, with the control-plane based solution, we can avoid broadcasting multicast traffic to all Nodes, but this requires that the Pods which will join a multicast group be annotated by the user
+  - In encap mode, we may also be able to use mrouted in the overlay, by binding to antrea-gw0
+  - As an alternative to IGMPproxy: possible to use the socket API from the antrea-agent to join a multicast group in the underlay on behalf of Pod(s) ? no dependency on third-party code in this case
+  - See Github issue [#2251](https://github.com/antrea-io/antrea/issues/2251) for follow-up discussions
+
+## Recording
+
+[Antrea Community Meeting 06/21/2021](https://youtu.be/gp1r2jbBFaE)
+
 # June 7, 2021
 
 ## Minutes
