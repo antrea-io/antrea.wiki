@@ -2,6 +2,21 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# July 5, 2021
+
+## Minutes
+
+* Very short meeting because of US holiday
+* Short discussion around issue [#2344](https://github.com/antrea-io/antrea/issues/2344)
+  - Can we use a network interface for the datapath (overlay & external traffic) which is not the one to which the "K8s Node IP" is assigned?
+  - May be relevant to Linux as well as Windows
+* Short discussion around OpenShift Antrea support: the dependency on the K8s NodeIPAM controller requires a cumbersome hack during OpenShift installation
+  - Merging Kobi's PR will remove the need for this hack
+
+## Recording
+
+[Antrea Community Meeting 07/05/2021](https://youtu.be/MB5HQ7powWs)
+
 # June 21, 2021
 
 ## Minutes
