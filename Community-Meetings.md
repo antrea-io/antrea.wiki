@@ -2,6 +2,24 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# July 19, 2021
+
+## Minutes
+
+* Status update on kube-proxy removal on Linux with latest design - see [slides](https://downloads.antrea.io/community/kube-proxy-removal-Linux-status-update.pdf)
+  - there are 2 parts to the design:
+    1. redirecting traffic from the host to OVS / AntreaProxy: OS-specific, uses TC on Linux
+    2. the new OVS pipeline: can apply to both Linux and Windows to some extent
+  - some edge cases are not currently handled by the design: when externalTrafficPolicy is set to Local and the endpoint is in the host network
+    - we need to decide if we want to support these cases, and how
+    - one possibility is to set the pkt mark in OVS, and then use it to set the connection mark in iptables; reply packets will then have the connection mark
+  - design should work for IPv6 as well; but currently there are some problems because of upstream issues
+  - we need to change how the antrea-agent connects to the K8s apiserver (to retrieve Services & Endpoints) to handle the case where kube-proxy has been removed (we cannot use the ClusterIP anymore)
+
+## Recording
+
+[Antrea Community Meeting 07/19/2021](https://youtu.be/bR1xGTixFBQ)
+
 # July 5, 2021
 
 ## Minutes
