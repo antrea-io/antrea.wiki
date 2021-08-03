@@ -2,6 +2,23 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 2, 2021
+
+## Minutes
+
+* Presentation of updated design for multicast support in Antrea - see [slides](https://downloads.antrea.io/community/multicast-design-2.pdf)
+  - A Pod annotation may be a better mechanism than a Pod selector in the proposed Multicast CRD to let Pods join multicast groups; this information is needed to support multicast in Encap mode, at least until we support "auto-discovery" by monitoring IGMP messages sent by the Pod
+  - Suggestion that we start with a more limited scope to avoid throw-away code, limiting ourselves to what we know for sure has been requested by users
+    - start with noEncap only; potentially no need for a CRD at all, or the CRD can at least be simpler
+  - Should external interfaces (to send / receive multicast traffic to / from the underlay) be provided by the CRD?
+    - maybe we can have a more static configuration; does it really need to be defined for each multicast group or could it be part of the antrea-agent config (similar to how we handle the "transport interface")
+  - NetworkPolicies should apply to multicast traffic as well; more investigation required for use cases and implementation
+  - cgo is used to program multicast routes in Linux
+
+## Recording
+
+[Antrea Community Meeting 08/02/2021](https://youtu.be/fS-vIgckWDo)
+
 # July 19, 2021
 
 ## Minutes
