@@ -2,6 +2,31 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 16, 2021
+
+## Minutes
+
+* Multicast design - see [updated design doc](https://docs.google.com/document/d/1SriZ3Tjy9Su-cH0foegKjx2esTuPdWg0UvjgHH95PaE/edit)
+  - Multicast group discovery implemented by sending IGMP membership report packets to the Antrea Agent (using the controller action)
+  - IGMP v3 is not fully supported as the client can subscribe to specific multicast sources which adds complexity to the implementation; support for IGMPv3 is a long term goal
+  - Target release for initial support is Antrea v1.4
+* AntreaProxyFull / kube-proxy removal
+  - Hongliang ran [benchmarks](https://downloads.antrea.io/community/antrea-proxy-full-benchmark.pdf) to compare ipset-based implementation with TC-based implementation; baseline is "regular" AntreaProxy with kube-proxy
+  - Decision (informed by benchmarks) has been made to use ipset instead of TC
+    - simpler design and similar performance
+    - some edge cases (e.g. multi-interface) are more complicated with TC, along with reply traffic routing
+    - we see more variance in benchmark results with TC (not sure if this is relevant)
+  - CPU usage wasn’t measured for these benchmark tests (there should not be a significant difference), memory usage improves after removing kube-proxy
+  - Jianjun believes it may still be worth investigating an eBPF implementation, for some cases
+    - eBPF / XDP to bypass host network stack in some cases
+    - in case of multiple interfaces (which has been an issue with TC), it is possible to enable eBPF acceleration on single interface (if there is one with higher throughput requirements)
+  - New PR [#2599](https://github.com/antrea-io/antrea/pull/2599) was created with ipset-based implementation, needs code review
+  - Target release is still 1.3
+
+## Recording
+
+[Antrea Community Meeting 08/16/2021](https://youtu.be/UiNyu3FSPeM)
+
 # August 2, 2021
 
 ## Minutes
