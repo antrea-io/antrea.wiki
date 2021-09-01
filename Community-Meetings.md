@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 30, 2021
+
+## Minutes
+
+* Release v1.3.0 is this week, we are on track to release on Wednesday
+* The CNCF has worked with Docker to lift the rate-limiting restrictions for Antrea Docker images; since we have had recurring issues with the VMware distribution Harbor registry, we plan to switch back to Dockerhub as the default registry in Antrea YAML manifests
+  - for the foreseeable future, we will keep mirroring images to Harbor
+* Abhishek and others will present the Antrea multi-cluster work at the next Community Meeting
+* Update on upstream sig-network-policy-api work:
+  - there was an alternate proposal from RedHat for cluster-scope NetworkPolicies
+  - Abhishek is working on a [document](https://docs.google.com/document/d/1NkEJFf07CdFY9X7FmMzE3RqZOWgWshRRR2xpnpKBUSM/edit#) to compare the different proposals and will be looking to get feedback from the wider sig-network audience; everyone is welcome to take a look and comment
+
+## Recording
+
+[Antrea Community Meeting 08/30/2021](https://youtu.be/fDHNy_LQabo)
+
 # August 16, 2021
 
 ## Minutes
