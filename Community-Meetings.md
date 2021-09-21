@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# September 13, 2021
+
+## Minutes
+
+* Multi-cluster support proposal - see [issue #2770](https://github.com/antrea-io/antrea/issues/2770) and [design doc](https://docs.google.com/document/d/1OMIUbVq3SG7vTD8UGeTd5TIbhIueWciXbU5qGCUALG8/edit)
+  - We are using the MCS upstream APIs for `ServiceImport` and `ServiceExport` (KEP 1645), but the implementation will be Antrea-specific
+  - We want to support export / import of other types of resources (e.g. NetworkPolicies) - hence we are introducing the `ResourceExport` and `ResourceImport` CRDs
+  - For stretched NetworkPolicies, will the leader cluster need to be aware of the inventory (e.g. Namespaces, Pods) of all member clusters?
+  - Will the leader cluster aggregate realization status and stats information?
+* Progress on the ClusterNetworkPolicy proposal upstream.
+* Upstream discussions to introduce a NetworkPolicy Status; main motivation at the moment is to be able to report which features are supported or not by the CNI (e.g. `EndPort`).
+
+## Recording
+
+[Antrea Community Meeting 09/13/2021](https://youtu.be/v1p6LuJu5rw)
+
 # August 30, 2021
 
 ## Minutes
