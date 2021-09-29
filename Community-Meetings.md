@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# September 27, 2021
+
+## Minutes
+
+* Wenying presented the "flexible OVS pipeline design" proposal - see issue [#2693](https://github.com/antrea-io/antrea/issues/2693)
+  - Intentions are to simplify feature development, and facilitate extensions / code sharing for other use cases (e.g. VM support)
+* New code review manager was added to the antrea-io/antrea repo - see issue [#2752](https://github.com/antrea-io/antrea/issues/2752)
+  - Code reviews will be requested automatically based on PR "area" labels
+  - PR authors should label their PRs with the correct area labels, and label each other’s PRs
+* Antrea CNCF metrics dashboard: https://antrea.devstats.cncf.io/d/8/dashboards?orgId=1&refresh=15m
+* Next Community Meeting falls during KubeCon week: not planning to reschedule the meeting 
+
+## Recording
+
+[Antrea Community Meeting 09/27/2021](https://youtu.be/Wg6vSF1Z3rA)
+
 # September 13, 2021
 
 ## Minutes
