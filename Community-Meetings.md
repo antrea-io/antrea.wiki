@@ -2,6 +2,23 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# October 11, 2021
+
+## Minutes
+
+* Jay Vyas is proposing to use the bi-weekly Antrea Office Hours time slot to have a livestream. The livestream would focus on Antrea usage, new features, K8s networking updates, etc. Jay has some experience presenting the TGIK livestream. Consensus is that this could be a good idea, given the low attendance of Office Hours. Jay would be driving the livestream and different guests (maintainers, contributors, user) could join him on camera.
+* Antrea Virtual Project Office Hours at Kubecon: https://sched.co/nBua
+* Daylight Saving Time will take effect soon, not planning to change the meeting time for now (5AM GMT+1)
+* New version of the antrea.io website is now live
+  - source code for the website is in its own repo: https://github.com/antrea-io/website
+  - documentation still lives in the main Antrea repo (under [docs/](https://github.com/antrea-io/antrea/tree/main/docs)).
+  - website is automatically updated when documentation is updated in the `main` Antrea branch, or when a new version is released
+  - anyone can now open a PR to modify the website source code: fix formatting issues, add a blog post, etc.
+
+## Recording
+
+[Antrea Community Meeting 10/11/2021](https://youtu.be/126oG-WYzRw)
+
 # September 27, 2021
 
 ## Minutes
