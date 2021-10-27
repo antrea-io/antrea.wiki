@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# October 25, 2021
+
+## Minutes
+
+* Antrea v1.4 release status update
+  - ProxyAll feature included (Linux & Windows)
+  - AntreaIPAM ("flexible" IPAM): review still ongoing
+  - should be on track for code freeze on Wednesday
+* AntreaIPAM:
+  - no validation yet for IPPool CRD (validating webhook); validation may not be ready in time for v1.4
+  - Quan added similar validation in the past for ExternalIPPool (used for Egress); maybe the code can be shared or copied over
+  - Alpha feature means we could still include it in the release, even without proper validation and potential issues with IPPool Update / Delete operations
+  - should we unify Antrea NodeIPAM and FlexibleIPAM under one feature gate and group their configuration parameters?
+    - all combinations are possible use cases: NodeIPAM only, FlexibleIPAM only, NodeIPAM + FlexibleIPAM, and of course none of them (when K8s NodeIPAM is used)
+    - need to be able to enable / disable NodeIPAM through a dedicated configuration parameter in addition to the feature gate (to avoid conflicts with the K8s NodeIPAMController)
+    - seems to make more sense to keep configuration parameters separate
+    - FlexibleIPAM is not a very good name, it's quite generic
+    - the FlexibleIPAM feature gate actually covers 2 "different" things: IPAM logic but also datapath modifications to enable proper routing of Pod traffic
+    - we may want to reuse the same FlexibleIPAM logic for other things (e.g. secondary networks), in which case splitting up IPAM functionality and datapath modifications would make sense
+* Antrea virtual project office hours at KubeCon NA 2021
+  - good attendance (65 people total, about 25 people at any given time)
+  - good engagement with questions from the audience
+
+## Recording
+
+[Antrea Community Meeting 10/25/2021](https://youtu.be/qoGCHcMM2X8)
+
 # October 11, 2021
 
 ## Minutes
