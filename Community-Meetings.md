@@ -2,6 +2,20 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 8, 2021
+
+## Minutes
+
+* Proposal to add QoS feature to Egress - issue [#2766](https://github.com/antrea-io/antrea/issues/2766); slides to be uploaded soon
+  - Current PoC enforces bandwidth limits at the source Nodes / Pods, not the Egress Nodes
+    - this is not what users may expect as the actual cumulative bandwidth for a given Egress could be much higher than the configured bandwidth
+    - dropping the traffic at the Egress Nodes instead could have an impact on application communications, notably UDP? Unclear why, need to investigate more
+    - dropping the traffic at the Egress Nodes could cause bandwidth at the source Nodes to be wasted
+
+## Recording
+
+[Antrea Community Meeting 11/08/2021](https://youtu.be/-CDDQGHn4Wc)
+
 # October 25, 2021
 
 ## Minutes
