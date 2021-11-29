@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 22, 2021
+
+## Minutes
+
+* Strategy for secondary Pod network interfaces
+  - Originally, we were considering supporting secondary network interfaces "natively" in Antrea, with no need for Multus (Antrea as a Multus replacement).
+  - Currently, thanks to contributions from Intel team, Antrea is able to manage secondary interfaces of type SR-IOV. In the future we can consider supporting different interface types, such as VLAN, OVS, OVS DPDK.
+  - Feedback from users is that they are familiar with existing CNI plugins (macvlan, ipvlan, etc.) and want to keep using them.
+  - We see 2 options:
+    - duplicate Multus functionality, with support for invoking third-party CNI plugin binaries
+    - support working with Multus, with 2 modes: in one mode Antrea has limited support for secondary network interfaces and Multus is not required, in another mode Antrea can be invoked by Multus for both the primary network interfaces and to create some secondary network interfaces (e.g. OVS DPDK).
+  - The Antrea user and developer community have previously expressed concerns around Multus overhead. It is however not clear whether the reference was to CPU/memory overhead, management overhead, or additional complexity due to managing plugin chain.
+  - Developing a capability equivalent to Multus within Antrea:
+    - Antrea would probably need to maintain compatibility with Multus over time
+    - might benefit users that are familiar with Antrea but not with Multus
+    - to understand how such a solution would benefit the user community we probably need to better understand concerns about Multus overhead, and then figure out if they're better handled in an Antrea-specific implementation
+  - Also, it might be interesting to figure out which Antrea features can be supported when providing a secondary interface.
+    - currently, we do not support running Antrea as a secondary Multus plugin
+    - there are concerns about the viability of some Antrea features on secondary interfaces. AntreaIPAM for instance; also Antrea Network Policies will not work on interfaces of type SR-IOV.
+  - There is definite interest in providing IPAM support for secondary network interfaces (e.g. as an alternative to Whereabouts)
+  - Finally, it might be worth looking at industry and community adoption of Multus. Currently it seems that Multus is not supported in VMware distributions, is supported in Rancher, and is actually the default in Openshift. This is something worth keeping in mind when planning our strategy.
+* No other topic was discussed. We agreed to follow-up on concerns related to Multus overhead in the next community meeting.
+
+## Recording
+
+[Antrea Community Meeting 11/22/2021](https://youtu.be/ei7aO1RGfP0)
+
 # November 8, 2021
 
 ## Minutes
