@@ -6,7 +6,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 ## Minutes
 
-* Proposal to add QoS feature to Egress - issue [#2766](https://github.com/antrea-io/antrea/issues/2766); slides to be uploaded soon
+* Proposal to add QoS feature to Egress - issue [#2766](https://github.com/antrea-io/antrea/issues/2766); [slides](https://downloads.antrea.io/community/egress-qos-proposal.pdf)
   - Current PoC enforces bandwidth limits at the source Nodes / Pods, not the Egress Nodes
     - this is not what users may expect as the actual cumulative bandwidth for a given Egress could be much higher than the configured bandwidth
     - dropping the traffic at the Egress Nodes instead could have an impact on application communications, notably UDP? Unclear why, need to investigate more
