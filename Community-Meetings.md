@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 6, 2021
+
+## Minutes
+
+* ServiceAccount selector in ACNP - issue [#2927](https://github.com/antrea-io/antrea/issues/2927); [slides](https://downloads.antrea.io/community/serviceAccount-selector-ACNP-proposal.pdf)
+  - A reserved label is added to each Pod *internally* in the Antrea Controller, where the label value is set to the name of the ServiceAccount used for that Pod.
+  - The ServiceAccount selector will be exclusive with other peer types (fqdn, group, etc).
+  - It should be possible for the user to only select ServiceAccounts in specific Namespaces, so it should be possible to simultaneously set the ServiceAccount selector and the Namespace selector.
+  - Grayson tried using an invalid K8s label to avoid potential (unlikely) conflicts with user-defined labels, but with our current implementation, the internal label still goes through apimachinery format validation.
+  - It is not possible for a malicious user to override the internal label and bypass correct NetworkPolicy enforcement.
+* Refactor of the Antrea OVS pipeline: "Flexible Pipeline" - issue [#2693](https://github.com/antrea-io/antrea/issues/2693); slides to be added here
+
+## Recording
+
+[Antrea Community Meeting 12/06/2021](https://www.youtube.com/watch?v=VoxkFf2WJKU)
+
 # November 22, 2021
 
 ## Minutes
