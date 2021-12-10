@@ -12,7 +12,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
   - It should be possible for the user to only select ServiceAccounts in specific Namespaces, so it should be possible to simultaneously set the ServiceAccount selector and the Namespace selector.
   - Grayson tried using an invalid K8s label to avoid potential (unlikely) conflicts with user-defined labels, but with our current implementation, the internal label still goes through apimachinery format validation.
   - It is not possible for a malicious user to override the internal label and bypass correct NetworkPolicy enforcement.
-* Refactor of the Antrea OVS pipeline: "Flexible Pipeline" - issue [#2693](https://github.com/antrea-io/antrea/issues/2693); slides to be added here
+* Refactor of the Antrea OVS pipeline: "Flexible Pipeline" - issue [#2693](https://github.com/antrea-io/antrea/issues/2693); [slides](https://downloads.antrea.io/community/flexible-pipeline-proposal.pdf)
 
 ## Recording
 
