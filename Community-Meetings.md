@@ -2,6 +2,23 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 20, 2021
+
+## Minutes
+
+* Presentation (with demo) on a solution for heterogeneous multi-cluster communications built with Antrea by Transwarp - [slides](https://downloads.antrea.io/community/heterogeneous-multi-cluster-fullmesh.pdf)
+  - **heterogeneous**: some individual clusters are running Antrea, others (legacy) are running Flannel
+  - **full-mesh communications**: direct Pod-to-Pod communications across all clusters, no gateway (different from Submariner)
+  - In the Transwarp solution, clusters are added / removed from the full-mesh by providing a kubeconfig file. Each cluster watches resources from other clusters (in particular Nodes) and each Node in the cluster programs OVS flows / routes accordingly.
+  - No change to existing Antrea code; new component running on each Node to program some extra flows. This component uses a different flow cookie number that will not conflict with Antrea flows and ensure that the flows are not deleted by the Antrea Agent.
+  - Not tested at scale yet, may be deployed in production next year.
+  - A gateway-based solution such as Submariner may not be suited performance-wise for big data applications like the ones Transwarp is supporting.
+  - May look at global Service discovery across clusters in the future.
+
+## Recording
+
+[Antrea Community Meeting 12/20/2021](https://youtu.be/VyzwKcUVhFc)
+
 # December 6, 2021
 
 ## Minutes
