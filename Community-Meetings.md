@@ -2,6 +2,10 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 3, 2022
+
+The meeting was cancelled.
+
 # December 20, 2021
 
 ## Minutes
