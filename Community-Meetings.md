@@ -2,6 +2,34 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 18, 2022
+
+## Minutes
+
+* Proposal for Antrea IPAM multi-VLAN support post Antrea v1.5 - [slides](https://downloads.antrea.io/community/antrea-ipam-multi-vlan-proposal.pdf)
+  - Status of Flexible IPAM:
+    - Antrea v1.4: decouple Pod IP allocation from Node assignment (Pod can keep same IP when evicted to another Node), Linux + IPv4, ability to provide IPPool per Namespace
+    - Antrea v1.5: ability to provide IPPool per Deployment / StatefulSet, ability to provide IP per Pod
+  - The plan is to avoid introducing a new feature gate for multi-VLAN support; for Pods using Node IPAM and for the antrea gateway we will keep using trunk ports so no change for those
+  - With the current design, OVS will route packets across VLANs locally: a Pod in VLAN 100 and a Pod in VLAN 101 can talk to each other locally without the traffic going through an underlay router
+    - this may be surprising to users as this is not the typical VLAN isolation behavior
+    - an alternative would be to forward the traffic to the uplink always and let the underlay network handle it (wether it's local or remote Pod traffic)
+    - this could be configuration-based as well; macvlan offers a similar configuration as well?
+  - Same VLAN ID can be used in multiple IPPools
+  - The number of flows in the new VLAN table will be proportional to the number of local Pods
+* Field names for NetworkPolicy API
+  - In the current K8s NetworkPolicy API (but also in the Antrea-native API), workloads can be selected in many different ways. For example, you can select workloads with a podSelector, a namespaceSelector or by providing a combination of both selectors. This becomes messy as we add new selectors to the API (e.g. serviceAccount selector). Some selectors are compatible (e.g., podSelector & namespaceSelector) but some or not (e.g., podSelector & serviceAccountSelector).
+  - At the moment, we use a validating webhook to check that the provided selectors make sense together.
+  - This is a bad design when updating the API to support new selectors. Users can create policies using the new API version. These policies can be invalid. If an older version of Antrea is still running, the policies will not be rejected and will be stored by the apiserver. The unsupported fields will be ignored by Antrea (silently) leading to an implementation which is not expected by the user. When the Antrea Controller Pod is updated, it will complain that the policies are invalid.
+  - That is why the upstream NetworkPolicy API cannot be updated with new features in its current version.
+  - This was a mistake in the original design of the API. In retrospect, there should be more fields in the API spec, each with a verbose name and each corresponding to a specific combination of selectors.
+  - Should be incorporate these learnings as we evolve our Antrea-native NetworkPolicy APIs? What about existing selectors?
+  - There could be other API designs achieving the same goals.
+
+## Recording
+
+[Antrea Community Meeting 01/18/2022](https://youtu.be/RC70SN465lE)
+
 # January 3, 2022
 
 The meeting was cancelled.
