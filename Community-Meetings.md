@@ -2,6 +2,24 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# February 14, 2022
+
+## Minutes
+
+* NetworkPolicy support for multicast traffic
+  - Ability to target multicast traffic but also IGMP messages (query / report)
+  - See https://github.com/antrea-io/antrea/issues/3323
+  - There are several possible options we should consider for the API design: dedicated types for multicast policies, dedicated types for multicast rules, same types but dedicated fields, ...
+  - In order to define rules for IGMP messages, should we consider introducing a generic mechanism to target arbitrary IP protocols?
+* Support for Antrea multicast stats API
+  - See https://github.com/antrea-io/antrea/issues/3294
+  - The proposed stats API may need to evolve based on the final design we agree upon for the multicast NetworkPolicy support
+* The legacy `*.antrea.tanzu.vmware.com` APIs are being removed in Antrea v1.6 (they were deprecated in favor of `*.antrea.io` APIs in v1.0)
+
+## Recording
+
+[Antrea Community Meeting 02/14/2022](https://youtu.be/HZ0KtcTh1k0)
+
 # January 18, 2022
 
 ## Minutes
