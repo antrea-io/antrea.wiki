@@ -2,6 +2,35 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# February 28, 2022
+
+## Minutes
+
+* Multicast API design
+  - Reuse the same IP block field for multicast IP addresses (no need to introduce a new field)
+  - Need more discussion for how to select IGMP messages: we should probably consider a generic solution that can also work for other protocols we want to support, such as ICMP
+* Multicast stats demo
+  - No need for a dedicated API for multicast NetworkPolicy stats (follow-up from last meeting's discussion)
+  - New APIs / antctl commands:
+    - For Pod multicast traffic stats: only locally available in "agent-mode" (from the antrea-agent Pod), no aggregation
+    - To query multicast group membership: membership information is aggregated in the Antrea Controller (there can be members across many different Nodes) and API available with APIService
+  - Proposed API name (`multicastgrouppodsmembers`) seems redundant, suggestion is to use `multicastgroupmembers` instead
+* Antrea NetworkPolicy NodeSelector
+  - https://github.com/antrea-io/antrea/issues/3023
+  - https://github.com/antrea-io/antrea/pull/3038
+  - [Design doc](https://docs.google.com/document/d/1gkGusO3Q2zZGvWKY8HMsPIOOJBCWJQjGbEEL9xs2mtc/edit?usp=sharing)
+  - Which Node IPs are used to enforce NetworkPolicies?
+    - For intra-cluster communications, Nodes use the gateway IP assigned by the Antrea Agent
+    - Node IPs must include uplink IP and gateway IP
+    - The Controller can determine the gateway IP for each Node based on that Node's PodCIDR
+    - Other cases we need to cover?
+* Antrea v1.6 release
+  - Largest ongoing PR is the "flexible pipeline" one, which changes how we manage OVS flows for the different Antrea features; should be merged very soon, which will unblock other PRs (multicast, flexible IPAM, ...)
+
+## Recording
+
+[Antrea Community Meeting 02/28/2022](https://youtu.be/c4zo2o-YAMM)
+
 # February 14, 2022
 
 ## Minutes
