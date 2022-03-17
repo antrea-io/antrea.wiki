@@ -2,6 +2,29 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# March 15, 2022
+
+## Minutes
+
+* "Live Traffic Tracing for Antrea" proposal
+  - Github issue [#3428](https://github.com/antrea-io/antrea/issues/3428)
+  - [Design doc](https://docs.google.com/document/d/1xau6zERfmqjNiKieizxN2EG_6Gj-O9hSLxwHg1Yc_mY/edit?usp=sharing)
+  - Antrea Traceflow feature, 2 modes:
+    - packet is injected by Antrea and traced through the cluster network, or
+    - the first "live" (real traffic) matching packet is traced and captured
+  - This design wants to add more advanced tracing and sampling capabilities compared to Traceflow (e.g. capture multiple packets, ...)
+  - Packets "marked" for capture will be matched in the OVS pipeline and sent to the Agent. To mark the packets, the best solution seems to be eBPF with TC hook.
+  - Risk of using / setting the IP ID field to uniquely identify sampled packets?
+  - Packet dumps (with metadata) will be stored at source and destination Nodes; HTTP API can be used to retrieve sampled packets.
+  - Live tracing for Service traffic (which goes through DNAT)? Need to check how this will work.
+  - Traceflow is already overloaded, maybe a new CRD should be used to configure traffic sampling and avoid user confusion
+  - Do we need such a complicated implementation (capture at both the source and destination Nodes) or can we go with something simpler for sampling (e.g. sample traffic at a specific Node)?
+  - How much complexity will eBPF be adding to the Antrea codebase?
+
+## Recording
+
+[Antrea Community Meeting 03/15/2022](https://youtu.be/iQ1lb9Pmakg)
+
 # February 28, 2022
 
 ## Minutes
