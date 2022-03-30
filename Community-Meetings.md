@@ -2,6 +2,34 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# March 28, 2022
+
+## Minutes
+
+* ICMP support in Antrea-native policies
+  - Feature request issue [#3263](https://github.com/antrea-io/antrea/issues/3263)
+  - [Proposal slides](https://downloads.antrea.io/community/icmp-support-for-antrea-policies.pdf)
+  - CRD webhook conversion applies to served API resources, but stored resources are not modified automatically
+  - Consensus is to keep the current `Ports` field and introduce a new `Protocols` field. If both fields are present, they will be merged. If they conflict, we can fail early. This means we do not need to introduce a new API version.
+  - We could support arbitrary IP protocol numbers (as integers) as well.
+  - Demo video
+  - Implementation is in good shape, but there is an issue when using the `Reject` action, which needs more investigation.
+* Multi-cluster datapath connectivity support
+  - Issue [#3502](https://github.com/antrea-io/antrea/issues/3502)
+  - [Design doc](https://docs.google.com/document/d/1Lmm-Vh67QXiyGDftwJfEPS0kpK8oEVZsAjtcLVGrhfw/edit?usp=sharing)
+  - Currently the gateway Node (for cross-cluster communications) is chosen manually and there is no failover mechanism.
+  - Routing to other clusters is based on the destination IP (each cluster advertises its Cluster CIDRs and Service CIDRs)
+  - Active-standby failover may not be enough, we may need active-active support (multiple active gateway Nodes), as a single gateway Node may become the bottleneck.
+  - We may want to support overlapping Service CIDRs across clusters, by allocating virtual IPs (in Antrea) for multi-cluster Services.
+  - Might need to support noEncap mode (in cluster members) too to cover cloud-managed K8s services; at the moment we only support encap mode for cluster members.
+  - K8s upstream multi-cluster DNS specification recently merged: https://github.com/kubernetes/enhancements/pull/2577
+  - Using Node private IP or public IP (as reported by K8s API) to create tunnel endpoints? We probably should use the public IP if available, or fall back to private IP if not available (there isn't always a public IP). Private IP may not be routable across clusters (e.g. if member clusters are in different VPCs).
+  - Will try to include this in Antrea v1.7
+
+## Recording
+
+[Antrea Community Meeting 03/28/2022](https://youtu.be/siwEF5-stZw)
+
 # March 15, 2022
 
 ## Minutes
