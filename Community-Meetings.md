@@ -2,6 +2,29 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+## April 11, 2022
+
+## Minutes
+
+* Proposal for introducing the traffic control capability
+  - [Slides](https://downloads.antrea.io/community/traffic-control-proposal.pdf)
+  - Design issue [#3324](https://github.com/antrea-io/antrea/issues/3324)
+  - Traffic can be mirrored or redirected through an OVS port.
+  - Users can either create the OVS port themselves, or let Antrea create it (can add an existing device, or create a new tunnel port); this is for added convenience, as creating an OVS port requires access to the ovsdb-server socket.
+  - Can multiple `TrafficDestination` CRs use the same port, and let Antrea create the port? Yes, the same port will be used if the `name` fields are the same. However, the configuration properties have to be the same in all cases, or there will be a conflict / error. This is similar to multiple Pods using the same `hostPath` volume on a K8s Node.
+  - Another approach that was considered was having a ConfigMap (could be the antrea-config ConfigMap) to create all required ports upfront. The API-driven approach is probably more user-friendly.
+  - Initial version is planned for Antrea v1.7, with additional features (e.g., filtering) in Antrea v1.8.
+  - The `TrafficControl` feature name may be too general, as `tc` in Linux supports many additional use cases.
+  - Adding e2e tests for this feature should not be an issue.
+  - Open question: stateful vs stateless implementation. Quan believes performance could be better with the stateless implementation, without compromising on supported use cases. Can be revisited when we start implementing filtering support.
+  - `TunnelDestination` could be a separate CRD, and multiple `TrafficDestination` CRs could refer to the same `TunnelDestination` CR if they want to use the same tunnel.
+  - Using OVS flow-based tunneling for mirroring is not an option: traffic needs to go out on the overlay (normal Pod traffic forwarding) but also be mirrored to another tunnel. We cannot use flow-based tunneling in both cases, as each packet only has one set of tunnel metadata in OVS.
+  - Some possible improvements for the API, will discuss them on the Github issue and offline.
+
+## Recording
+
+[Antrea Community Meeting 04/11/2022](https://youtu.be/w2803iPtldg)
+
 # March 28, 2022
 
 ## Minutes
