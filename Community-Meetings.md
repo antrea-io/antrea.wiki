@@ -2,7 +2,27 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
-## April 11, 2022
+# April 25, 2022
+
+## Minutes
+
+* Certificate-based authentication for IPsec tunnels
+  - [Proposal slides](https://downloads.antrea.io/community/antrea-ipsec-certificates.pdf)
+  - The Antrea Agents need access to the root CA certificate to configure the IPsec daemon; rather than add this certificate to a new ConfigMap, it can be added to the PEM-encoded certificate chain in the CSR Status field, after the CSR has been approved and signed (by the Antrea Controller).
+  - For certificate rotation, adding an extra OVS config option with a unique hash value seems like the best approach to trigger certificate reloading by the ovs-ipsec-monitor.
+    - When using unique file names, we need to handle cleaning up stale files.
+    - Updating any config option should be sufficient to trigger certificate reloading.
+  - Consensus is that the functionality for managing certificates (CSR creation, etc) should be located in the antrea-agent container, not in the antrea-ipsec container.
+  - The CN / SAN name in the certificate must match the remote_name in the IPsec config.
+  - With the current proposal for RBAC configuration, Agents can create any CSR they want (for any signing authority), including creating CSRs using another Node's name as the CN.
+    - Possibility of escalation if a Node is compromised (and the Agent's serviceAccount token is compromised).
+    - We could consider having an option so that Agent CSRs are not auto-approved; an admin would need to approve CSRs manually, including in case of Node reboot; the Antrea Agent can update the Node Status as "NotReady" until the CSR is approved (e.g., in case of reboot) to prevent Pods from being scheduled on the Node
+
+## Recording
+
+[Antrea Community Meeting 04/25/2022](https://youtu.be/1sYaroeWQu4)
+
+# April 11, 2022
 
 ## Minutes
 
