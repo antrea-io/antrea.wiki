@@ -18,6 +18,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
   - Theia adds support for Helm to deploy all the different components
   - Theia repo getting its own CI
   - There is some duplicate documentation between the Antrea repo and the Theia repo, which could create some user confusion
+  - [Antrea live show on flow visibility](https://youtu.be/cBO4b7KFOxo)
 
 ## Recording
 
