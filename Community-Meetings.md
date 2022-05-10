@@ -2,6 +2,27 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 9, 2022
+
+## Minutes
+
+* Transition for Kustomize to Helm to generate Antrea YAML manifests
+  - Currently we only use Helm for its templating capabilities, we don't have a chart repo and we are not releasing the chart yet
+  - Kustomize had too many limitations for our use case (not a templating engine), and we ended up using `sed` a lot
+  - No significant difference for the end user; the generated manifests are the same with the exception of the name of the Antrea ConfigMap to longer including a hash-generated suffix
+* GKE supporting NetworkPolicies for Windows Pods with Antrea
+* Antrea Network Flow Visibility solution is moving to its own Github repository under the name "Theia"
+  - The visibility solution has very different dependencies from Antrea and uses different technologies (e.g., Python + Spark for network policy recommendations)
+  - The Flow Aggregator is staying in the main Antrea repo, ELK integration is being removed starting with Antrea v1.7 (replaced by ClickHouse + Grafana)
+  - Upcoming Theia v0.1 release with new features: visualization for denied flows (flows denied by NetworkPolicies), network policy recommendation CLI
+  - Theia adds support for Helm to deploy all the different components
+  - Theia repo getting its own CI
+  - There is some duplicate documentation between the Antrea repo and the Theia repo, which could create some user confusion
+
+## Recording
+
+[Antrea Community Meeting 05/09/2022](https://youtu.be/nJ6HX2ZQxn8)
+
 # April 25, 2022
 
 ## Minutes
