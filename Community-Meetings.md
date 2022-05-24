@@ -2,6 +2,30 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 23, 2022
+
+## Minutes
+
+* Virtual Machine (VM) support in Antrea using `ExternalNode`
+  - [Proposal slides](https://downloads.antrea.io/community/externalnode-design.pdf)
+  - An ExternalNode is a kind of ExternalEntity - for each ExternalNode, we create a corresponding ExternalEntity, with the same labels.
+  - There will be support for ExternalEntity when we introduce namespaced Groups (as a way to easily select ExternalEntities and group them together, for the sake of defining network policies).
+  - AntreaAgentInfo will now be created / deleted by the Antrea Controller, but still updated by the Antrea Agent. This reduces RBAC permissions for the Antrea Agent. This also means that if we create a dedicated ServiceAccount per ExternalNode, we just need to grant the ServiceAccount permission to `update` its own AntreaAgentInfo resource (unlike the `create` verb, the `update` verb can be restricted to a specific resourceName).
+  - 2 "pipelines" for ExternalNodes: IP pipeline focused on policy enforcement (no forwarding) and nonIP pipeline for non-IP packets
+  - When interfaces are moved to the OVS bridge, the internal ports get the original name of the pNIC to avoid disruptions to routing and other processes.
+  - No forwarding functions: the OS is in charge of everything, when a packet enters through ethX (internal port) is is immediately marked with the correct egress port, i.e. pnicX (the matching physical port).
+  - Are OVS restarts handled gracefully (no connectivity loss)? We know that NSX uses veth pairs to connect pNICs to the bridge for this reason, so something worth looking into.
+  - DHCP should keep working after moving the interface to the bridge: the DHCP client will keep renewing the lease for the IP.
+  - All ExternalNodes are ExternalEntities but not all ExternalEntities are ExternalNodes. In the cloud, we can support security policies for VMs using cloud-native constructs (e.g. security groups for AWS VPCs), without running the Antrea Agent on the VM. In this case, VM network interfaces map to an ExternalEntity, but there is no ExternalNode.
+    - An ExternalNode really means "a compute node on which we run the Antrea Agent and OVS"
+    - Note that we actually generate different ExternaEntities for the different network interfaces of an ExternalNode
+* Last week, there was an Antrea office hour session at Kubecon EU (hosted by Salvatore and Quan)
+  - Short introductory presentation of the project, recent features, current state of the project
+
+## Recording
+
+[Antrea Community Meeting 05/23/2022](https://youtu.be/btxXCcJuv8w)
+
 # May 9, 2022
 
 ## Minutes
