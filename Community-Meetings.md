@@ -2,6 +2,24 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# June 6, 2022
+
+## Minutes
+
+* Antrea Jenkins CI - current situation and migration plans
+  - Any security risk associated with using smee to propagate Github webhook payloads to the private Jenkins instance?
+    - Smee is developed and run by Github, we don't think it's a big security risk and no plan to replace it at the moment
+  - Force pushing to a branch and running `/test-all` does not kill previous ongoing jobs, which creates delays for the new jobs and for other PRs
+    - We can investigate a command-based solution to enable users to kill previous jobs, but we have to be careful about doing clean-up properly
+  - Budget for running Antrea CI jobs in AWS?
+    - Currently $200, but we can increase it
+    - AWS makes more sense for daily jobs, not for pre-merge jobs
+  - We plan to open-source the code we use to run CI jobs in the private Jenkins deployment (e.g., IPv6 & Windows CI jobs)
+
+## Recording
+
+[Antrea Community Meeting 06/06/2022](https://youtu.be/EwlMBnSfols)
+
 # May 23, 2022
 
 ## Minutes
