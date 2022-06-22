@@ -2,6 +2,28 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# June 21, 2022
+
+## Minutes
+
+* @tnqn is proposing to refactor the Kind e2e tests
+  - See https://github.com/antrea-io/antrea/pull/3922
+  - Plan is to have one job with all the Alpha+Beta features enabled and one job with all the Alpha+Beta features disabled (in addition to the jobs for different encap modes)
+  - Reduce redundancy in CI jobs
+  - Reduce side effects and unpredictability of tests by removing ConfigMap mutations by individual test cases (test cases which depend on a specific feature will only run if the feature is currently enabled in the ConfigMap)
+  - In the future, we can run additional tests in Kind (e.g., for Multicast) to reduce dependency on Jenkins jobs
+* Releases of Antrea v1.7.0 and Theia v0.1.0
+  - Legacy network flow visibility will be removed from the Antrea repository as part of the Antrea v1.8.0 release
+* Multi-cluster support in Theia
+  - 2 possible solutions: have a unique flow data store (ClickHouse DB) in each cluster, or a centralized flow data store in one of the clusters
+  - In both cases, we want a centralized Grafana instance, with the ability to select a specific cluster in the UI (from a list of "connected" clusters)
+* Next meeting will be on Tuesday July 5th, because of US holiday
+  - We will discuss support for network policies with multi-cluster
+
+## Recording
+
+[Antrea Community Meeting 06/21/2022](https://youtu.be/w2_uwG5rcog)
+
 # June 6, 2022
 
 ## Minutes
