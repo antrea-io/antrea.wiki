@@ -2,6 +2,26 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# July 5, 2022
+
+## Minutes
+
+* Stretched Antrea network policies for multi-cluster
+  - [Proposal slides](https://downloads.antrea.io/community/multicluster-stretched-netpols.pdf)
+  - Why single ResourceExport for all label identities in a cluster, but one ResourceImport object for each label identity from the leader cluster?
+    - ResourceExport object may grow too big or may need to be exchanged too often. Could there be a performance issue?
+    - Decision to have a single object was motivated by a potential race condition when different clusters make changes to the same normalized labels.
+    - Maybe there is another more efficient way to avoid that potential race condition. Yang and Grayson will look into this.
+  - Two choices for carrying label identity information across clusters: Geneve header TLV (up to 32 bits) or tunnel ID / VNI (up to 24 bits)
+    - Decision is to use VNI (simpler & no impact on MTU) even though it is limited to 24 bits
+    - Why is the MTU change an issue? Concern is that an existing cluster joins a ClusterSet and that we enable the StretchedNetworkPolicy feature. In that case, the MTU would need to be reconfigured for all Pods in the cluster.
+  - How to map workloads to label identities when using VNI? 2 choices: 12-bit label identity for Namespace and 12-bit label identity for Pod OR one 24-bit label identity which encodes both the Namespace and the Pod labels. Both have pros and cons when it comes to data exchange and number of supported identities.
+    - Decision to be made offline
+
+## Recording
+
+[Antrea Community Meeting 07/06/2022](https://youtu.be/9XCpt3hsu9s)
+
 # June 21, 2022
 
 ## Minutes
