@@ -2,6 +2,28 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# July 18, 2022
+
+## Minutes
+
+* Support bundle for External Nodes (VMs) running the Antrea Agent
+  - [Proposal slides](https://downloads.antrea.io/community/supportbundle-external-nodes.pdf)
+  - We plan to change the API to request support bundles from Agents: it will use a CRD. We will have a unified API for Agents running on K8s Nodes and Agents running on External Nodes / VMs.
+  - We should be able to request support bundles from both External Nodes and K8s Nodes with one single API request (i.e., one single CR).
+  - Currently we only plan to support HTTPS for file upload, maybe other protocols in the future (e.g. FTP).
+  - Secret references in the CRD should not include the uid.
+  - An internal channel between Agent and Controller can be used to distribute the Secrets to the Agents. In that case, the Agent doesn't need to be granted RBAC permissions to read the Secret.
+  - It is unclear whether we need an internal channel between Agent and Controller at all for this feature. Primary motivation was to hide Node information (Node name) from other External Nodes, including in the same Namespace. However, it doesn't seem that this is a reasonable motivation since at the moment External Nodes already have access to this information based on existing RBAC. If we remove the internal channel, how to we distribute Secrets?
+  - Some support bundle requests which select the same Node(s) cannot be processed concurrently. Rather than have complicated admission logic and a dedicated error code for this case, we could simply have a single worker processing requests one-by-one sequentially. Support bundle is not a very frequent or time-sensitive operation.
+  - Internal channel for communications between Agent and Controller: can we have a unified solution across multiple features (support bundle, policy stats, traceflow, ...)?
+* Helm charts for Antrea available starting with v1.8
+  - See https://github.com/antrea-io/antrea/blob/main/docs/helm.md
+  - Antrea Helm charts listed on https://artifacthub.io/
+
+## Recording
+
+[Antrea Community Meeting 07/18/2022](https://youtu.be/bfISmLKopIc)
+
 # July 5, 2022
 
 ## Minutes
@@ -20,7 +42,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 ## Recording
 
-[Antrea Community Meeting 07/06/2022](https://youtu.be/9XCpt3hsu9s)
+[Antrea Community Meeting 07/05/2022](https://youtu.be/9XCpt3hsu9s)
 
 # June 21, 2022
 
