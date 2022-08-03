@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 1, 2022
+
+## Minutes
+
+* Update on Theia changes for upcoming release (Antrea v1.8)
+  - extending Theia CLI capabilities
+  - improving unit test coverage for theia repository (Python Spark jobs, TypeScript Grafana plugins)
+  - improving e2e test coverage
+  - clustering support for ClickHouse DB (for horizontal scaling and HA / replication), dropping support for non-clustered deployment
+  - support for seamless schema upgrades (no data loss)
+  - minor UI improvements for Grafana dashboards
+  - is there a plan to drop support for the IPFIX exporter in the Flow Aggregator given that Theia only works with the ClickHouse exporter? Not at the moment, we know of at least one user for the IPFIX exporter (vRNI, a VMware product).
+* Update on upcoming Antrea v1.8 release (merged & pending PRs)
+  - support Topology Aware Hints in AntreaProxy (already supported in kube-proxy) - merged
+  - support for Helm chart installation method - merged
+  - multicast encap mode support - merged
+  - need more reviewers for pending PRs: https://github.com/antrea-io/antrea/milestone/21
+  - planning to freeze code around Wednesday August 10th
+  - limitations of audit logging support for K8s NetworkPolicies:
+    - when traffic is accepted, it can be because of any number of NetworkPolicies
+    - when traffic is dropped, it is not because of any specific NetworkPolicy, it is because the Pod is "isolated" (a Pod becomes isolated as long as at least one NetworkPolicy applies to it) - we just display "dropped by K8s NetworkPolicies".
+* The recording ended abruptly because of a technical error on our side: we did continue the meeting after that for an extra few minutes, but nothing important was said, and there is no recording available.
+
+## Recording
+
+[Antrea Community Meeting 08/01/2022](https://youtu.be/pr0LBLxPDHI)
+
 # July 18, 2022
 
 ## Minutes
