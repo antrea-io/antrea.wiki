@@ -2,6 +2,27 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 15, 2022
+
+## Minutes
+
+* Customized Grafana homepage
+  - Motivations: brand it for Antrea / Theia, provide quick insights about the cluster network, provide quick access to dashboards
+  - What are stopped connections (widget)? Connections that were active during the selected time windows but that are no longer active now. "Terminated" may be a better name.
+  - The amount of data transmitted out of the cluster may be an interesting metric to have as a widget.
+  - It seems that "Data Transmitted" doesn’t include traffic sent from the server side back to the client, which is confusing. It should include bi-directional traffic.
+* Antrea v1.8 release: some pending issues
+    - Last minute issue (security): [#4116](https://github.com/antrea-io/antrea/issues/4116), new in this release (introduced by namespace-scoped groups)
+    - Agent cannot reconnect to OVS in some cases: [#4092](https://github.com/antrea-io/antrea/issues/4092)
+* Multi-cluster Gateway HA support: [#3754](https://github.com/antrea-io/antrea/issues/3754)
+  - At the moment, user needs to annotate Nodes manually to select gateways: only the most recently selected Node is used as gateway, with no fallback mechanism in case of failure
+  - We want to make Gateways more robust: active-standby at first (with active-active in the future)
+  - When active Gateway changes, existing connections may be reset
+
+## Recording
+
+[Antrea Community Meeting 08/15/2022](https://youtu.be/9OTiHeDTYWs)
+
 # August 1, 2022
 
 ## Minutes
