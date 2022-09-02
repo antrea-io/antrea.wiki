@@ -2,6 +2,21 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 29, 2022
+
+## Minutes
+
+* Nothing on agenda
+* Update on support for stretched Antrea network policies for multi-cluster
+  - several PRs in progress
+  - upcoming demo at a later community meeting
+* PR for Theia manager is under review
+  - looking for feature parity with current Theia CLI first - then more features will be introduced to leverage the Theia manager capabilities
+
+## Recording
+
+[Antrea Community Meeting 08/29/2022](https://youtu.be/xbEZQ5MHceY)
+
 # August 15, 2022
 
 ## Minutes
