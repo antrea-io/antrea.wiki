@@ -2,6 +2,26 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# September 12, 2022
+
+## Minutes
+
+* Update on Theia manager
+  - will be in charge of interacting with Spark operator for NetworkPolicy recommendation
+  - more generally an entrypoint for controlling all observability features
+  - boiler plate code merged, now adding NetworkPolicy recommendation CR with corresponding controller code
+* Grafana new home page work completed for Theia
+* Multiple PRs have been opened & merged to increase unit test code coverage - [#4142](https://github.com/antrea-io/antrea/issues/4142)
+* Need to investigate code coverage measurement for Theia (which uses both Golang and Python)
+* L7 NetworkPolicy
+  - feature targeted for Antrea v1.10 (ongoing design and PoC)
+  - license for Suricata is GPL 2.0; not an issue as we just plan to distribute it as a binary as part of our Docker images
+  - new CRDs will be introduced for L7 NetworkPolicies; there will be no support for Tiers and priorities (not possible with the chosen implementation), just like for K8s NetworkPolicies
+
+## Recording
+
+[Antrea Community Meeting 09/12/2022](https://youtu.be/5MaHkjBynQA)
+
 # August 29, 2022
 
 ## Minutes
