@@ -2,6 +2,28 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# September 26, 2022
+
+## Minutes
+
+* Stretched NetworkPolicies - see [slides](https://downloads.antrea.io/community/multicluster-stretched-netpols-2.pdf)
+  - Why? ACNP replication doesn't support the enforcement of ingress policy rules (only toServices egress rules supported)
+  - We introduce the notion of label identity for Pods (more scalable than distributing IP addresses), which is generated from the Pod labels
+  - We use the VNI to store the label identity
+  - Even in noEncap mode (in a member cluster), cross-cluster traffic would always be encapsulated (including from the origin Node to the gateway Node), so there is always a VNI field
+  - No flow changes required on gateway Nodes: tunnel id / VNI will stay with packet when forwarding to the new tunnel port
+  - Should be part of Antrea v1.9
+  - How long does it take for a stretched policy to take effect? I takes a few seconds for 100 label identity changes
+  - If  the identity tag is not known to the member cluster yet, traffic will be dropped for security reasons
+* Project Nephe - see [slides](https://downloads.antrea.io/community/nephe-introduction.pdf)
+  - Only "Allow" action supported for policies (no "Drop" / "Deny" rules); this is because some clouds don't support other actions (Azure?). Need to double-check and decide whether to expose these actions for clouds that do support them.
+  - Cloud VM tags are added as labels to the ExternalEntity CRs, allowing users to select workloads by tags when defining Antrea policies
+  - Instead of copying VM tags as VirtualMachine CR annotations, maybe we could use labels? There is ongoing work to change how cloud tags are propagated to ExternalEntity labels. The VirtualMachine CRD will also be removed eventually, superseded by the VirtualMachinePolicy CRD.
+
+## Recording
+
+[Antrea Community Meeting 09/26/2022](https://youtu.be/X61eEI79Bzc)
+
 # September 12, 2022
 
 ## Minutes
