@@ -2,6 +2,36 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# October 10, 2022
+
+## Minutes
+
+* Antrea L7NetworkPolicy API - see [slides](https://downloads.antrea.io/community/l7-network-policy.pdf)
+  - In the first release, only HTTP will be supported as the protocol.
+  - At the moment, isolated behavior is per direction AND per protocol (e.g., if there is an HTTP rule and no DNS rule, all DNS traffic is allowed as well as all other non-HTTP traffic).
+  - If Host is empty in an HTTP rule, any Host name is allowed.
+  - Applying L7 NetworkPolicies on External Nodes (VMs) should be possible (few requirements), but not planned for the first release.
+  - Host doesn’t include the port number (open question).
+  - No support for HTTPS at the moment, which requires decrypting traffic and certificate injection. In theory, we can still support Host-only rules with SNI (host name is in clear text).
+  - No support for policies such as "drop all L7 traffic that is not HTTP" (implementation doesn't support wildcard rules and a protocol has to be explicitly specified for all rules). Quan to investigate if we can match on "ip" as the protocol for default drop rules.
+  - Every time Suricata signatures are modified, Suricata has to reload the full set of signatures (one file).
+    - For a couple 100s rules, should take < 1s (Quan to verify)
+  - No third-party library to generate Suricata rules programmatically, rules are plain text and not binary.
+  - Antrea TrafficControl CRs will be generated for L7NetworkPolicy CRs to ensure that the right traffic gets sent to Suricata.
+  - Only drop & pass actions in first release.
+  - Integrating with Suricata requires disabling TX checksum offload in Pods; impact on performance not measured yet
+  - What's the effect if the NetworkPolicyPeer (for egress rules) uses FQDN? TBD
+  - First release with support for L7 NetworkPolicies will be Antrea 1.10 (HTTP only)
+  - Engine selection: Suricata vs other options?
+    - Which protocols are the most requested by users? Suricata supports HTTP, FTP, SSH, ... (similar to other engines like Snort)
+    - Other solutions based on Envoy have support for gRPC and rich set of matching features for HTTP traffic; Envoy can also easily be extended to support new protocols
+    - It should also be possible to support new protocols in Suricata using signatures, even if Suricata doesn't know how to parse the protocol natively
+    - The issue with Envoy is that it is actually a proxy which intercepts connections with L4 sockets. Our traffic control implementation works at L2, so it works very well with IDS / IPS engines, but not with Envoy. Other issues with Envoy: not a transparent proxy, performance, ...
+
+## Recording
+
+[Antrea Community Meeting 10/10/2022](https://youtu.be/qw6Ic9UQlq8)
+
 # September 26, 2022
 
 ## Minutes
