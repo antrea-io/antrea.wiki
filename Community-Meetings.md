@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# October 24, 2022
+
+## Minutes
+
+* Finer-grained datapath updates in AntreaProxy
+  - Motivations:
+    - Avoid unnecessary datapath updates (OVS flows, Linux routes & ipsets) for some Service changes
+    - Better organized code
+  - Proposal should be revised to account for the fact that some Service Spec fields are immutable (e.g. `ClusterIP` unless some specific conditions are met)
+  - Supporting incremental endpoint updates with Openflow (incremental bucket updates) seems more important than optimizing for very infrequent scenarios (e.g., changing the Service Type or the NodePort).
+  - For OVS flows, we have an in-memory cache, so the benefits of this new approach may be small (could be different for routes / ipsets).
+
+## Recording
+
+[Antrea Community Meeting 10/24/2022](https://youtu.be/GjtpKhX8fv0)
+
 # October 10, 2022
 
 ## Minutes
