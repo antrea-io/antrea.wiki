@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 7, 2022
+
+## Minutes
+
+* Review open questions for L7 NetworkPolicy API & implementation
+  - see [slides](https://downloads.antrea.io/community/l7-network-policy-questions.pdf)
+  - a follow-up discussion is needed to determine the API behavior for "unsupported" protocols
+* Benchmark results for L7 NetworkPolicy implementation with Suricata
+  - see [slides](https://downloads.antrea.io/community/l7-network-policy-suricata-benchmark.pdf)
+* Proposal for supporting networkPolicyOnly mode with multi-cluster
+  - see [slides](https://downloads.antrea.io/community/multicluster-with-networkpolicyonly.pdf)
+
+## Recording
+
+[Antrea Community Meeting 11/07/2022](https://youtu.be/5iqpyw3YPnM)
+
 # October 24, 2022
 
 ## Minutes
