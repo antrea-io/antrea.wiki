@@ -2,6 +2,24 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 21, 2022
+
+## Minutes
+
+* Update to L7 NetworkPolicy API
+  - Main change: L7 NetworkPolicy capabilities will be added to existing L3/L4 NetworkPolicy API.
+  - Rules can be port-agnostic (all traffic is sent to the L7 engine) or port-specific (traffic which doesn't match the specified port will not go through the L7 engine at all).
+  - The L4 ports field is used to scope the traffic that needs to be sent to the L7 engine.
+  - Any policy rule after a L7 policy rule will be ignored (applied L7 policy rules are terminal).
+* Update on networkPolicyOnly mode with multi-cluster
+  - A tunnel interface needs to be created on each Node for cross-cluster traffic.
+  - Change of plan for handling reply traffic from gateway to general mode: use a L3Forwarding rule for each cluster Pod instead of relying on CT label. These rules are installed in the gateway's OVS bridge. Assumption is that the number of Pods is not that large in networkPolicyOnly mode. We have chosen this option because it is simpler, with no significant performance difference (performance is better with small number of rules, not measured with large number of rules).
+  - Some open questions for stretched NetworkPolicy support
+
+## Recording
+
+[Antrea Community Meeting 11/21/2022](https://youtu.be/wiQck7i-0v4)
+
 # November 7, 2022
 
 ## Minutes
