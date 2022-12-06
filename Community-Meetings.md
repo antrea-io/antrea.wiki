@@ -2,6 +2,17 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 5, 2022
+
+## Minutes
+
+* L7 NetworkPolicy demo
+  - Open question on how users can specify that only a specific peer can access the application using L7 NetworkPolicies
+
+## Recording
+
+[Antrea Community Meeting 12/05/2022](https://youtu.be/_SU8CSP5WpQ)
+
 # November 21, 2022
 
 ## Minutes
