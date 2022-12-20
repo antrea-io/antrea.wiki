@@ -2,6 +2,19 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 19, 2022
+
+## Minutes
+
+* Short status update for Antrea v1.10
+  - Major new features for this release are L7 NetworkPolicy support and changes to support bundle collection (new `SupportBundleCollection` CRD and support for ExternalNode)
+* Short status update for Theia v0.4
+* Next meeting is postponed by 24 hours because of EOY holidays
+
+## Recording
+
+[Antrea Community Meeting 12/19/2022](https://youtu.be/OQJ-9oPwnkg)
+
 # December 5, 2022
 
 ## Minutes
