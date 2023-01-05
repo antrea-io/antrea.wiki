@@ -2,6 +2,43 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 3, 2023
+
+## Minutes
+
+* Ofnet enhancement [plan](https://downloads.antrea.io/community/ofnet-enhancements-plan.pdf)
+  - Priority is dead lock bug, logging improvements and switching to a buffered channel
+* Review of user issues that need to be triaged / addressed (18 open issues for feature requests)
+  - [#4309](https://github.com/antrea-io/antrea/issues/4309): Allow multiple Services to share the same LB IP [ServiceExternalIP]
+  - [#4246](https://github.com/antrea-io/antrea/issues/4246): Default ExternalIPPool for ServiceExternalIP, so that the feature can be used with controllers which automatically create Services
+    - instead of having a global default IPPool, we could support Namespace-level annotations to let users specify a different IPPool for each Namespace
+  - [#4385](https://github.com/antrea-io/antrea/issues/4385): Ability to fail-over Egress across multiple subnets (e.g., AZs in the public cloud)
+    - for each Egress resource we would have 2 static EgressIPs or 2 ExternalIPPools (primary / backup)
+  - [#3805](https://github.com/antrea-io/antrea/issues/3805): In public cloud, the control plane is not typically part of the cluster itself, so it can be difficult to define policies which select traffic from the control plane (the `nodeSelector` cannot be used).
+    - user proposal is to have an `endpointSelector`, but this seems convoluted and applicable only to this very specific use case
+    - the user proposal may not work if the kubernetes control plane service resolves to a load-balancer IP
+    - GKE uses apiserver-network-proxy; in that case the source IP for control plane traffic would be the IP of the proxy agent Pod
+    - this is not Antrea-specific, but should affect all CNIs
+    - Yang will follow up on the issue
+  - [#3794](https://github.com/antrea-io/antrea/issues/3794): NetworkPolicy audit logs are missing source and dest Pod namespace and name
+    - Valid request, but this information is not all available in the Antrea agent and cannot be included in the local log files
+    - We could have centralized logging, but we want to avoid duplication with Flow Aggregator and Theia
+    - Some users can be reluctant to deploy Theia just for this information
+    - A solution could be to add this functionality to the Flow Aggregator: it already has all the required information, and could generate a centralized log file
+    - Antonin will follow up on this issue
+  - [#4213](https://github.com/antrea-io/antrea/issues/4213): NetworkPolicy support for Node traffic
+    - Not possible in Antrea today, as the Node traffic is not managed by Antrea / OVS (except when FlexibleIPAM is enabled, or for ExternalNode)
+    - We still believe that it is an important to have; in Calico, this is implemented using iptables
+  - [#3540](https://github.com/antrea-io/antrea/issues/3540): upstream NetworkPolicy Status support
+    - at the moment, the feature can only be used by CNIs to report whether `endPort` (port range) is supported
+    - Yang will look into this
+* It has come to our attention that Octant is no longer actively maintained, with the last commit dating to 1 year ago
+    - We want to find an alternative, but we don't know yet what it will be
+
+## Recording
+
+[Antrea Community Meeting 01/03/2023](https://youtu.be/AOqss38cfAQ)
+
 # December 19, 2022
 
 ## Minutes
