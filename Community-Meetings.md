@@ -2,6 +2,26 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 17, 2023
+
+## Minutes
+
+* Secure Wireguard tunnels for traffic between clusters in multi-cluster deployments - [slides](https://downloads.antrea.io/community/multicluster-wireguard.pdf)
+  - Intra-cluster traffic does not change
+  - For inter-cluster traffic, Geneve traffic will be encapsulated with Wireguard
+    - Why not replace Geneve with Wireguard instead? We want to avoid too may changes to the datapath; the Geneve VNI field is required for Stretched NetworkPolicies
+  - Traffic that needs to be routed to Wireguard is marked with a special mark in OVS pipeline (when the dest IP matches the Service CIDR for a remote cluster).
+    - AI: check if the selected packet mark value is consistent with other mark(s) used in Antrea and update it if necessary to prevent conflicts
+  - At the moment, we are not considering Wireguard for both intra-cluster encryption and inter-cluster encryption
+  - Wireguard vs IPsec: an Antrea user requested Wireguard support so this is what we are supporting now; some users may want IPsec instead (for FIPS compliance)
+  - Need to check if rp_filter needs to be changed for the Wireguard interface
+  - Only one packet mark is needed, no matter how many other clusters (Wireguard peers) are in the cluster set; Wireguard handles the routing
+  - We need one OVS flow for each remote cluster (same as when Wireguard is enabled, we just add one action to each flow to set the packet mark) 
+
+## Recording
+
+[Antrea Community Meeting 01/17/2023](https://youtu.be/h6S3gYpwxDU)
+
 # January 3, 2023
 
 ## Minutes
