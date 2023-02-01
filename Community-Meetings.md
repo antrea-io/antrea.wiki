@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 30, 2023
+
+## Minutes
+
+* Throughput Anomaly Detection in Theia - [slides](https://downloads.antrea.io/community/throughput-anomaly-detection.pdf)
+  - 3 different algorithms supported to detect anomalies
+  - Ongoing work to make the results easier to consume
+  - Plan is to support running TAD in the background on "real-time" data
+  - Test network data came from an actual Antrea cluster, synthetic anomalies were injected into the data manually
+  - It should be possible to tune the algorithm(s) to make detection less sensitive
+  - With default Flow Exporter / Flow Aggregator settings, we do not have many data points (one data point per connection per minute)
+
+## Recording
+
+[Antrea Community Meeting 01/30/2023](https://youtu.be/lrlDs2Xa6hw)
+
 # January 17, 2023
 
 ## Minutes
