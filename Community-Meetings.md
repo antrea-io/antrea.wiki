@@ -2,6 +2,13 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# February 13, 2023
+
+## Minutes
+
+* Nothing on the agenda, so very quick meeting.
+* We briefly discussed the implications of running Antrea on a cluster where SELinux is enabled on the Nodes.
+
 # January 30, 2023
 
 ## Minutes
