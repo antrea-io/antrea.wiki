@@ -2,6 +2,31 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# February 27, 2023
+
+## Minutes
+
+* Proposal for a custom Antrea UI to replace the Antrea Octant plugin - issue [#4640](https://github.com/antrea-io/antrea/issues/4640)
+  - React-based UI, using the Clarity design system
+  - Demo of the UI prototype, which supports Traceflow
+  - Suggestion to develop using a [Lens](https://github.com/lensapp/lens) plugin instead, as Lens has become the de facto replacement for Octant and has a better plugin ecosystem
+    - Antonin to look into Lens
+    - Plugin-based mechanisms are by nature not as flexible / extensible as a custom UI
+    - Ideally we would not require users to deploy any other piece of software to access our UI
+  - Built-in authentication mechanism: password-based login and JWT token for accessing the backend APIs
+  - Is this also meant to replace our Grafana dashboard for Flow Visibility?
+    - It would be good to have a unified UI for everything, but porting all dashboards may be quite a bit of work
+    - Team would need to get familiar with React & Javascript libraries for rendering dashboards
+* CI pipeline to test Antrea with Rancher - [slides](https://downloads.antrea.io/community/rancher-jenkins-ci.pdf)
+  - We hope that this new CI pipeline will help make Antrea an officially-supported CNI plugin for Rancher
+* AntreaProxy enhancements plan - [slides](https://downloads.antrea.io/community/antrea-proxy-enhancements-plan.pdf)
+  - Some enhancements are needed in AntreaProxy to catch up with latest upstream API changes for Services (e.g., ProxyTerminatingEndpoints)
+  - We need to pass more upstream conformance tests when proxyAll is enabled and kube-proxy is removed
+
+## Recording
+
+[Antrea Community Meeting 02/27/2023](https://youtu.be/qUVo2R_TYCg)
+
 # February 13, 2023
 
 ## Minutes
