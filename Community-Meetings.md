@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# March 14, 2023
+
+## Minutes
+
+* Status update for upcoming release (Antrea v1.11 / Theia v0.5)
+* We want to enforce new rules for running Windows CI jobs, in order to avoid breaking Windows support in the future
+  1) as before, if a patch modifies / adds any Windows-specific source file, all Windows tests should pass
+  2) for every patch, the job that runs e2e tests on a Windows containerd testbed should pass
+  3) we will add a periodic Jenkins job to run all Windows tests on that main branch
+  4) we want to improve speed and robustness of Windows CI jobs
+* The new mandatory Windows job should run automatically as part of `/test-all`, and we should have a corresponding `/skip-*` command
+
+## Recording
+
+[Antrea Community Meeting 03/14/2023](https://youtu.be/918D-SoSLZc)
+
 # February 27, 2023
 
 ## Minutes
