@@ -2,6 +2,21 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# April 10, 2023
+
+## Minutes
+
+* Antrea CI enhancements over the last couple of months - see [slides](https://downloads.antrea.io/community/antrea-ci-enhancements-Apr2023.pdf)
+  - Windows testbeds: we currently support both Docker and containerd; we may drop Docker in the future to reduce the number of jobs
+* Antrea v2.0 plans - see issue [#4832](https://github.com/antrea-io/antrea/issues/4832)
+  - Serving our production-ready APIs using an Alpha version doesn't send the right message to our users; some of these APIs haven't changed in years
+  - If you have enhancements to suggest for existing APIs (may or may not be backward compatible), now is the right time to suggest them
+  - We will follow our documented best practices for API deprecation & removal, and provide tooling for users to easily migrate the stored version of their existing CRs
+
+## Recording
+
+[Antrea Community Meeting 04/10/2023](https://youtu.be/Br2r1D6WjNs)
+
 # March 14, 2023
 
 ## Minutes
