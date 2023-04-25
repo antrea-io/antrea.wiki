@@ -2,6 +2,30 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# April 24, 2023
+
+## Minutes
+
+* Antrea [v1.11.1](https://github.com/antrea-io/antrea/releases/tag/v1.11.1) has been released
+  - Includes some important bug fixes for AntreaProxy
+  - Quan in the process of backporting them to v1.10
+* Update on Antrea UI - see [slide](https://downloads.antrea.io/community/antrea-ui-v0_1_0-update.pdf)
+  - First release (v0.1.0) will be this week
+* Proposal for a new exporter for the FlowAggregator to log all connections to a local file - see [slides](https://downloads.antrea.io/community/antrea-fa-logexporter.pdf)
+  - Motivated by user issue [#3794](https://github.com/antrea-io/antrea/issues/3794)
+  - Blocked connections are included in audit logs, is it also the case for the Flow Aggregator?
+    - Yes, and they both rely on the same mechanism in the Antrea Agent (OVS PacketIn messages)
+    - We have rate-limiting in place, so in both cases, if there are too many PacketIn messages, some will be dropped
+  - For connections committed to conntrack on Linux, the Flow Exporter polls conntrack every ~~60s~~ 5s.
+    - Poll interval should be small enough not to miss connections
+  - If there is a delay between IP to Pod name translation, could the information be stale / invalid?
+    - It's an issue for audit logging if information is missing / incomplete / invalid
+    - Yes it's possible, we should see what we can do to avoid that
+
+## Recording
+
+[Antrea Community Meeting 04/24/2023](https://youtu.be/Mp_ub2PNN84)
+
 # April 10, 2023
 
 ## Minutes
