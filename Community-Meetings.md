@@ -2,6 +2,25 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 8, 2023
+
+## Minutes
+
+* Using Antrea ProxyAll on Windows to replace kube-proxy user-space
+  - Kube-proxy user-space has been dropped in K8s v1.26, we now need to rely on AntreaProxy
+    - Antrea cannot co-exist with kube-proxy Windows kernel mode (HNSNetwork Extension conflict)
+  - ProxyAll will be enabled by default for Windows starting with v1.12
+  - Antrea cannot use the ClusterIP to access the Kubernetes Service (we need the kubeAPIServerOverride option to be set)
+  - In Antrea v1.10.0, Windows crash (BSoD) was observed when ProxyAll was enabled (has been fixed and back ported)
+    - Working theory so far is that there was a traffic loop caused by some missing flows -> high CPU usage and eventually system crash
+    - May be applicable to Linux (with less dramatic consequences)
+* Antrea v1.12 release status update
+  - See in-flight [PRs](https://github.com/antrea-io/antrea/pulls?q=is%3Aopen+is%3Apr+milestone%3A%22Antrea+v1.12+release%22)
+
+## Recording
+
+[Antrea Community Meeting 05/08/2023](https://youtu.be/KLo-KlPm8EE)
+
 # April 24, 2023
 
 ## Minutes
