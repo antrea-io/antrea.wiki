@@ -2,6 +2,39 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 22, 2023
+
+## Minutes
+
+* Antrea scale testing for agentless VMs
+  - Scale testing in the context of Nephe: VMs are onboarded into Antrea using the ExternalEntity API, and are selected by Antrea-native policies
+  - 1 Namespace, 10K ExternalEntities, 10K policies
+  - Results: 17 seconds to recompute policies, 1000m CPU, 300MB
+  - There was a question about whether the methodology used to measure resource consumption (metrics exposed by kubelet) was accurate enough
+* DSR support for LoadBalancers in Antrea
+  - user issue: [#4956](https://github.com/antrea-io/antrea/issues/4956)
+  - [slides](https://downloads.antrea.io/community/dsr-support.pdf)
+  - design issue: [#5025](https://github.com/antrea-io/antrea/issues/5025)
+  - connection will be invalid in conntrack on the ingress Node (no return traffic is observed); but OVS doesn't expose ct_mark and ct_label for invalid connections, which are needed to store connection state (which backend Node was selected)
+    - one possible solution is to leverage the OVS learn action; but there is a latency between flow learning and datapath modification, which would create issues if the next packet in the connection is received before the datapath is ready
+    - other solutions will be investigated
+  - network performance metrics could be better with DSR if implemented well
+  - DSR mode can have an impact on NetworkPolicy enforcement, given that the source client IP is preserved
+* Enforcing NetworkPolicy logging can have a huge impact on performance
+  - see [#5018](https://github.com/antrea-io/antrea/issues/5018)
+  - this was not the original intent when adding an OVS meter to rate-limit PacketIn messages: PacketIn messages should be rate-limited but it should not impact user traffic
+  - we should address it in the v1.13 release time frame
+* Node policy support in Antrea
+  - see [#4213](https://github.com/antrea-io/antrea/issues/4213)
+  - this is a legitimate use case, but we are not sure what's the best way to implement it
+  - we could leverage the work done for ExternalNode support and move the Node's transport interface to the OVS bridge
+    - one risk is that managing the physical network interface is complicated and can depend on Node OS and hardware
+    - a bug in Antrea could impact Node connectivity
+
+## Recording
+
+[Antrea Community Meeting 05/22/2023](https://youtu.be/AgQZS4WCwaY)
+
 # May 8, 2023
 
 ## Minutes
