@@ -2,6 +2,26 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# June 5, 2023
+
+## Minutes
+
+* New implementation for NetworkPolicy Logging - see [slides](https://downloads.antrea.io/community/np-logging-new-implementation.pdf)
+  - We recently became aware of issue [#5018](https://github.com/antrea-io/antrea/issues/5018): enabling logging can cause massive drop of user traffic (for `Allow` NP rules).
+  - New proposal is to use separate OVS flows for the `SendToController` action, so that the `meter` action only applies to these flows.
+  - Use `group(ALL)` to make a separate copy of the packet, that will be used for logging purposes.
+  - If the only action for the packet is sending to controller for logging, we probably do not need to define a group with a single bucket.
+  - Copy should only happen for the first packet of the connection, subsequent packets bypass that part of the pipeline thanks to conntrack lookup.
+  - No impact for NetworkPolicy rules that do not have logging enabled.
+  - `SendToController` is moved to the end of the pipeline. Will it be a problem for the following scenario: packet is applied an egress policy rule with Allow action and logging enabled, then is applied an ingress policy rule with Drop action? Will the logging happen correctly in this case?
+    - It should work correctly, given that the copy created for logging will go directly to the Output table and will not be processed by Ingress NetworkPolicy tables
+  - Is creating packet copies an issue for the following scenario: large UDP flow hitting a policy rule with Drop action and logging enabled? Even though the meter will prevent the Agent from having to process too many PacketIn messages, we will still create a copy in the OVS datapath for each packet in the flow.
+  - This fix should be part of Antrea v1.13
+
+## Recording
+
+[Antrea Community Meeting 06/05/2023](https://youtu.be/YXUdab2HLOU)
+
 # May 22, 2023
 
 ## Minutes
