@@ -2,6 +2,29 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# June 20, 2023
+
+## Minutes
+
+* Design proposal for Antrea Controller High-Availability (HA)
+  - See [slides](https://downloads.antrea.io/community/controller-ha-proposal.pdf)
+  - If the Node running the Antrea Controller goes down, it can take more than 5 minutes for the Controller Pod to be rescheduled to another healthy Node; we can get this down to 40s easily with the appropriate "tolerations" for the Antrea Controller Pod, but that still may be too much for some users.
+  - Active-active vs Active-standby: Active-active more complex and not really needed in our case (we have stress tested the Controller to very large clusters, with a single replica).
+  - Leader election can be tuned to failover to the standby in around 15s.
+  - No "perfect" solution to route the antrea Service traffic to the active replica; 3 possible solutions with different drawbacks.
+    - currently, the preferred solution is "Service without selector" (refer to slides)
+  - Before implementing Active-standby HA, we should confirm whether a 40s delay is good enough for our users.
+  - No state synchronization needed across replicas: all the state is persisted to K8s / etcd.
+  - Different Service definitions for "HA mode" and "single-replica mode" (so different YAML manifests) at first to avoid disruption to users.
+    - we want to evaluate the "Service without selector" solution and if it works well, we can use the same approach even for the single-replica case
+  - Are we aware of other projects using a similar approach for HA? Not really. The K8s apiserver uses a similar approach, but for different reasons.
+  - We have a somewhat unique architecture in Antrea where the Antrea Controller is used both as API server (serving in-memory data) and controller (running computations, processing state). If the 2 functionalities were split, the API server would use Active-active mode (multiple replicas could serve APIs from a distributed store) and the controller would use Active-standby (no need for traffic routing, just leader election).
+  - Using the "Pod readiness" approach does not help use do failover faster than 40s, so it's not better than using a single replica and setting tolerationSeconds to 0.
+
+## Recording
+
+[Antrea Community Meeting 06/20/2023](https://youtu.be/FrLANkDgMpU)
+
 # June 5, 2023
 
 ## Minutes
