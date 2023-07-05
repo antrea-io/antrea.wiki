@@ -2,6 +2,17 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# July 3, 2023
+
+## Minutes
+
+* Short meeting where we discussed API and Feature Gate promotions for upcoming Antrea releases.
+  - see open PRs: https://github.com/antrea-io/antrea/pulls?q=is%3Apr+is%3Aopen+label%3Aapi-review
+
+## Recording
+
+[Antrea Community Meeting 07/03/2023](https://youtu.be/AnweIuLJhs0)
+
 # June 20, 2023
 
 ## Minutes
