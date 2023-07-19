@@ -2,6 +2,34 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# July 17, 2023
+
+## Minutes
+
+* Tech talk about XMasq: Bring Cache to the Container Overlay Network
+  - See [slides](https://downloads.antrea.io/community/xmasq-talk.pdf); see [paper](https://arxiv.org/abs/2305.05455)
+  - Using an overlay network adds flexibility but has significant impact on network performance.
+  - The XMasq solution is not specific to any CNI in particular, but at the moment it cannot work with CNIs which rely on an eBPF dataplane (Cilium, Calico). This is why it has been tested with Antrea.
+  - XMasq can co-exist with the OVS dataplane; when there is a cache hit in XMasq, the OVS bridge is bypassed.
+  - Using XMasq means that some datapath features will not be available.
+  - The cache is only updated for encapsulated packets, so Pod-to-External traffic is not impacted.
+  - NetworkPolicy implementation is still a work-in-progress.
+    - stale entries are not removed from the cache
+    - current implementation is "stateless", and does not track individual connections
+  - The eBPF program does not have a significant impact on latency of the first packet (cache-miss path).
+  - The current implementation does not support Pod-to-Service traffic (destination IP is ClusterIP), which seems like a big limitation.
+  - Value of XMasq for primary Pod network vs secondary Pod networks (specialized use cases which don't require as many features but require higher throughput)?
+* Antrea OVS containerization on Windows (with containerd only)
+  - Ability to run OVS userspace processes in a container (as Pod)
+    - symmetry with Linux
+    - easier OVS upgrades
+  - Dependency on Windows hostprocess feature, so only available with containerd.
+  - New container image is based on servercore vs nanoserver (big size difference).
+
+## Recording
+
+[Antrea Community Meeting 08/17/2023](https://youtu.be/dGNAY_2uHHI)
+
 # July 3, 2023
 
 ## Minutes
