@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# July 31, 2023
+
+## Minutes
+
+* Traceflow "FirstN" sampling
+  - See [slides](https://downloads.antrea.io/community/07_2023-traceflow-first-n-sampling.pdf)
+  - Implementation: PacketIn messages (same as Traceflow) vs OVS native sampling support (IPFIX)?
+  - How can users retrieve the results of the sampling Traceflow?
+    - Cannot use the CRD Status as the results are too large
+    - We will use the same methodology as for support bundle: API endpoint to download the result data (maybe in pcap format)
+    - User-friendly consumption when using Antctl
+  - We should have a reasonable upper limit for N, to limit disk usage
+  - Does the hard timeout of 300s still apply for Traceflow sampling?
+  - Should we define a new CRD for this functionality?
+    - Differs significantly from the existing "liveTraffic" Traceflow, which only captures packet headers
+* Proposal for several CI improvements
+  - See [slides](https://downloads.antrea.io/community/07_2023-ci-improvements.pdf)
+  - Instead of a manual command to kill "stale" jobs, should this be done automatically when a PR is updated?
+    - Need to ensure that stale test clusters are deleted properly to reclaim resources; maybe we need a separate cleanup job for this (like we do for public cloud tests: EKS / AKS / GKE)?
+    - For a few PRs (e.g., release PRs), it is better to run the job to completion to avoid repeating tests every time the PR is updated (e.g., change in release notes)
+    - Instead, should typing another `/test-X` command be the trigger to cancel previous jobs for the same PR?
+  - Normalize Jenkins job names / commands for ipv6: "ipv6-ds" vs "ipv6"
+
+## Recording
+
+[Antrea Community Meeting 07/31/2023](https://youtu.be/J9PpMJV9h6E)
+
 # July 17, 2023
 
 ## Minutes
