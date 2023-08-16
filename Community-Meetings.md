@@ -2,6 +2,34 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# Auguest 14, 2023
+
+## Minutes
+
+* Feature Gate promotions for Antrea v2: see [#5068](https://github.com/antrea-io/antrea/issues/5068)
+  - Consensus on promoting `AntreaProxy` and `EndpointSlice` from Beta to GA
+    - enabled by default for a while and used widely
+    - new features which are added to AntreaProxy (e.g., DSR) typically get their own Feature Gate
+    - for AntreaProxy, we will add a boolean toggle to the `antreaProxy` configuration section, for users who still want to disable it (e.g., because they prefer using kube-proxy IPVS mode)
+  - Not enough confidence for other Feature Gates
+    - `ServiceExternalIP` needs more testing / verification in production scenarios; more user requirements (e.g., VIP sharing) are still pending implementation
+    - We still have known issues for L7 NetworkPolicies: users need to disable checksum offload which may impact datapath performance
+    - We also want to be conservative for the `FlowExporter` feature: not enough user feedback at scale, recent modifications to config, new key functionality added recently (e.g., TLS support for Flow Aggregator), improvements to the implementation are being investigated (e.g. using conntrack events in addition to polling), ...
+    - `ExternalNode`: still working through issues in the public cloud, feature is still new
+    - `SupportBundleCollection` (for ExternalNode): only supports SFTP for now, maybe we want to add support for cloud storage (e.g., S3)?
+  - `IPsecCertAuth`: maybe we should consider enabling it by default if it doesn't have any scale implications and is reasonably self-contained; let's do some more manual verification and evaluate the risk of promoting it to Beta
+  - We could create separate issues to track requirements for Feature Gate promotions
+* A couple of general updates:
+  - Go v1.21 has been released recently; we are working on migrating all Antrea projects from 1.19 (no longer maintained) to 1.21
+  - Hashicorp has changed the license for its most popular projects (Vagrant, Terraform, ...) to a "source available, non-open source" license (MPL -> BUSL)
+    - The Hashicorp Go libraries that we use (e.g., `memberlist`) are not affected
+    - We do have some Terraform scripts, as well as some Vagrant usage, that could be impacted
+    - We are waiting for some guidance from the CNCF - see [#617](https://github.com/cncf/foundation/issues/617)
+
+## Recording
+
+[Antrea Community Meeting 08/14/2023](https://youtu.be/9_pGm9qD7Bk)
+
 # July 31, 2023
 
 ## Minutes
