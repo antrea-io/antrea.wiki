@@ -2,7 +2,15 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
-# Auguest 14, 2023
+# August 28, 2023
+
+## Minutes
+
+* Very short meeting, nothing on the agenda
+* Release cadence for new Antrea minor versions is changing from 8 weeks to 12 weeks
+* New PacketSampling CRD proposal will be discussed at the next meeting - see [#5443](https://github.com/antrea-io/antrea/issues/5443)
+
+# August 14, 2023
 
 ## Minutes
 
