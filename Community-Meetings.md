@@ -2,6 +2,32 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# September 11, 2023
+
+## Minutes
+
+* Proposal for new PacketSampling CRD - see [#5443](https://github.com/antrea-io/antrea/issues/5443)
+  - When capturing traffic, will we capture traffic in both directions (request + reply) for a "connection"?
+    - Capturing in both directions is useful to troubleshoot latency issues, retransmissions, etc.
+  - CRD definition: parameters which are specific to a sampling method should be grouped. Best practice is to use a "oneOf", with a specific CRD field for each case (i.e., each sampling method).
+  - The format for captured packets is PcapNG. Can tcpdump read these files?
+    - Probably, need to double check.
+  - It's tedious to provide file server connection and authentication details in every CR. Is there a better way?
+    - We could consider introducing a new CRD for users to provide connection information; SupportBundle CRs and PacketSampling CRs could then refer to that object, to avoid redundancy for users.
+    - Let's wait for user feedback?
+* Antctl support for VM Agent case - see [slides](https://downloads.antrea.io/community/09_2023-antctl-for-vm-agent.pdf)
+  - Currently not supported; when running antctl on a VM managed by Antrea, it will default to "controller" mode (out-of-cluster), which is incorrect.
+  - Compared to regular agent mode, we can only support a subset of commands (as many commands are designed for K8s Nodes running Pods); hence we will focus on NetworkPolicy commands.
+  - Proposal is to introduce a flag to specify the antctl "mode" (optional flag, default behavior stays the same); the flag will be required for the VM case.
+  - New command (`antctl get entityinterface`)
+    - Proposal to rename command from `entityinterface` to `vminterface` for consistency with the mode name
+  - Can the mode be read from the environment?
+  - Maybe there should be a way to persist the mode to a local config file (in the home driectory?), to avoid having to repeat the mode every time? E.g., `antctl set mode vm`. It would also persist across shell sessions and reboots.
+
+## Recording
+
+[Antrea Community Meeting 09/11/2023](https://youtu.be/33A5NDAAp7E)
+
 # August 28, 2023
 
 ## Minutes
