@@ -2,6 +2,20 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# September 25, 2023
+
+## Minutes
+
+* Several folk are representing Antrea at KubeCon in China
+* CI improvements using CAPA (Cluster API AWS) - see [slides](https://downloads.antrea.io/community/09_2023-antrea-ci-with-CAPA.pdf)
+  - New CI test matrix for Antrea e2e tests: 4 most recent K8s versions x 2 most recent Ubuntu LTS versions (for Nodes)
+  - Run using Jenkins weekly and on-demand
+  - Some improvements are needed for workload cluster resource deletion (AWS compute instances and LB)
+
+## Recording
+
+[Antrea Community Meeting 09/25/2023](https://youtu.be/v5-80LCOWRs)
+
 # September 11, 2023
 
 ## Minutes
