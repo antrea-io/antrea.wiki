@@ -2,6 +2,12 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# October 9, 2023
+
+## Minutes
+
+* Very short meeting, we discussed pending items for the next Antrea release - [Antrea v1.14](https://github.com/antrea-io/antrea/milestone/27).
+
 # September 25, 2023
 
 ## Minutes
