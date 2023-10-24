@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# October 23, 2023
+
+## Minutes
+
+* Antrea E2E tests flakiness
+  - A script collects test failures of Kind E2E tests for the main branch.
+  - The script runs every week automatically and generates reports for 30-day failures and 90-day failures.
+  - See this [repo](https://github.com/antoninbas/antrea-flaky-tests) for script and generated reports.
+  - Some flaky tests have already been fixed since this project was started.
+  - Most test failures come from the `TestAntreaPolicy/TestGroupNoK8sNP` test group.
+    - So far we have not been able to root cause the failures. Quan has been experimenting with different PRs to try and troubleshoot the issue. With PR [#5507](https://github.com/antrea-io/antrea/pull/5507), which was meant for troubleshooting, the failures don't seem to happen anymore.
+* Helping users with migrating from Calico to Antrea - see issue [#5578](https://github.com/antrea-io/antrea/issues/5578) and [slides](https://downloads.antrea.io/community/10_2023-calico-to-antrea-migration.pdf)
+  - The presenter had some microphone issues, so we apologize for the poor audio quality in the first part of the presentation.
+  - The idea is to provide tooling to enable CNI migration with minimal workload downtime, and the ability to convert NetworkPolicy CRs when possible.
+  - Did we have requests from users to provide this?
+  - We need to have existing Pods switch over from the Calico network to the Antrea network. The current proposal is to kill the sandbox container to force a new CNI ADD invocation. We need to be more granular about which containers we kill, i.e., exclude hostNetwork Pods.
+  - NetworkPolicy CR migrator:
+    - The 2 NetworkPolicy APIs are quite different, so converting correctly may be quite challenging, and there are some resources that we may not be able to convert at all.
+    - We need to introduce a "dry-run" mode so that cluster admins can check ahead of time which policies can be converted and which cannot, and make an informed decision about how to proceed.
+  - How will the migrator be packaged? The plan is to have an antctl subcommand.
+  - Apart from NetworkPolicy conversion and cleanup of stale Calico resources, the process is generic, so we could reuse it for other CNIs if needed (e.g., Flannel).
+  - The migrator should be ready for the Antrea v1.15 release.
+
+## Recording
+
+[Antrea Community Meeting 10/23/2023](https://youtu.be/WvW0vXo8mU0)
+
 # October 9, 2023
 
 ## Minutes
