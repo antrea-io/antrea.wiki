@@ -2,6 +2,35 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 6, 2023
+
+## Minutes
+
+* Proposal for Node NetworkPolicies support
+  - See issue [#5671](https://github.com/antrea-io/antrea/issues/5671)
+  - See design [slides](https://downloads.antrea.io/community/11_2023-node-networkpolicy-proposal.pdf)
+  - It's a popular user request
+  - Similar to NetworkPolicy enforcement for the ExternalNode case.
+    - ExternalNode can have stability issues because the physical interface is moved to the OVS bridge
+  - We propose to find an alternative solution that will apply to both ExternalNode and Node NetworkPolicies.
+  - The simplest solution is iptables-based, with the only drawback being increased connection latency with a large number of rules.
+    - we expect the number of rules to be on the smaller side for this use case (Node NetworkPolicies)
+    - it's not clear that other solutions would not suffer from this issue
+  - API change for ClusterNetworkPolicy only (new nodeSelector in appliedTo field).
+  - Node NetworkPolicies for Windows?
+    - different approach required for Windows
+    - compatibility issues between OVS and Windows Firewall rules
+    - for Windows, we always need to move the uplink to OVS anyway (like for ExternalNode)
+    - not planned at the moment, but we could enforce Node NetworkPolicies in OVS (single uplink interface only)
+  - Using ClusterNetworkPolicy vs introducing a new API / CRD?
+    - there are use cases for selecting Pods as peers for Node NetworkPolicies
+  - Dataplane implementation deep-dive and demo.
+    - see [slides](https://downloads.antrea.io/community/11_2023-node-networkpolicy-datapath.pdf)
+
+## Recording
+
+[Antrea Community Meeting 11/06/2023](https://youtu.be/8HYk5Z-2T2s)
+
 # October 23, 2023
 
 ## Minutes
