@@ -2,6 +2,38 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 20, 2023
+
+## Minutes
+
+* Proposal to drop support for the Docker CE (Moby) container runtime on Windows
+  - See [slides](https://downloads.antrea.io/community/11_2023-drop-windows-docker-support.pdf).
+  - Drop support for rancher/wins installation method == Drop support for Docker?
+  - Key point is that we no longer test Docker CE support in Windows CI, so we are not really in a position to claim support.
+  - Proposed action items for Antrea v1.15: deprecate Docker support (documentation change) + remove unused CI scripts.
+  - No plan at the moment to deprecate running OVS daemons + Antrea Agent as Windows Services.
+  - In the future, we may only offer the HostProcess containers method.
+* Proposal to support Egress on Windows
+  - See [slides](https://downloads.antrea.io/community/11_2023-egress-support-for-windows.pdf).
+  - Proposal wants to add the following:
+    - ability to assign Egress IPs to Windows Nodes
+    - Linux Pods can egress through Linux / Windows Nodes
+    - Windows Pods can egress through Linux / Windows Nodes
+  - More discussion required for implementation of SNAT on Windows Egress Nodes.
+    - differentiate between Egress reply traffic which we need to un-SNAT, and traffic from source Node that requires SNAT (dest IP is the same -> Egress IP)
+    - is "learn" flow really needed?
+  - Demo of PoC implementation.
+  - One suggestion is to only support Linux Nodes as Egress Nodes.
+    - simplified datapath implementation, no functional difference for users
+    - K8s clusters will always include Linux Nodes - no such thing as a "Window-only" cluster
+    - unlikely to have an availability zone with only Windows Nodes available for Egress
+    - Egressing traffic from Linux Pods through Windows Nodes doesn't seem like a very good idea (potential stability issues)
+* No time to discuss "secondary network" feature requests, postponed to next meeting.
+
+## Recording
+
+[Antrea Community Meeting 11/20/2023](https://youtu.be/GpcKxuyhzsk)
+
 # November 6, 2023
 
 ## Minutes
