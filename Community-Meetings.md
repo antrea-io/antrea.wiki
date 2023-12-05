@@ -2,6 +2,31 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 4, 2023
+
+## Minutes
+
+* Review of [open issues](https://github.com/antrea-io/antrea/issues?q=is%3Aissue+is%3Aopen+-label%3Akind%2Fbug+label%3Aarea%2Fsecondary-network) for secondary networks support
+  - [#5047](https://github.com/antrea-io/antrea/issues/5047): Antrea as secondary CNI with Multus
+    - definitely requires code changes to the Antrea Agent, not a use case we had in mind for Antrea
+    - still waiting for a compelling use case from users requesting the feature
+    - can we reuse the SecondaryNetwork work (in particular, VLAN support for secondary network interfaces) to achieve this? Unclear at the moment. The SecondaryNetwork feature uses a controller-based approach (K8s controller watching for Pod annotation updates) and network provisioning is done asynchronously from the CNI Add call. This is not what "secondary CNIs" used with Multus (e.g. macvlan) usually do.
+    - secondary VLAN networks / secondary overlay networks
+    - do users expect additional K8s features for secondary networks (NetworkPolicy enforcement, Service load-balancing)? If yes, this starts looking more and more like the upstream effort to support multi-networks for Pods as part of K8s itself.
+  - [#5693](https://github.com/antrea-io/antrea/issues/5693): Configuring multiple RX / TX queues for Pod veths
+    - feature request is for secondary networks only
+    - can achieve better throughput for multiple concurrent connections between Pods (tested with Pods on the same Node) when Pods have access to multiple CPUs
+    - no objection to supporting this, but we may not have the cycles to work on this
+  - [#5693](https://github.com/antrea-io/antrea/issues/5693): Ability to provision secondary network interfaces (VLAN networks) without an IP address
+    - issue already addressed, a patch has been merged
+  - [#5735](https://github.com/antrea-io/antrea/issues/5735): Use a Node's primary NIC as the secondary OVS bridge physical interface
+    - Jianjun thinks it is doable, similar to the Antrea "bridging mode" which already exists for the primary network interface
+    - no one is actively working on this
+
+## Recording
+
+[Antrea Community Meeting 12/04/2023](https://youtu.be/xhVdFYx0yMY)
+
 # November 20, 2023
 
 ## Minutes
