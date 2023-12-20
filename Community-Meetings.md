@@ -2,6 +2,29 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 19, 2023
+
+## Minutes
+
+* Presentation of updated Antrea ROADMAP - see [#5807](https://github.com/antrea-io/antrea/pull/5807)
+  - The CNCF gave us some feedback during our annual review that we should update the ROADMAP.
+  - Multiple items were either already completed or no longer planned; some new items were missing.
+  - PR will be merged in early Jan, please review / leave comments before then.
+* VLAN tagging - slides to be posted soon
+  - How many VLAN sub-interfaces can be created for a given parent interface? Not sure, but this is unlikely to be an actual limitation compared to the limit on the number of route tables (~250).
+    - we only need one sub-interface per subnet, and we currently limit the number of subnets to 20
+  - 1-1 mapping between subnet and route table.
+  - Users must take care of configuring the "physical" Node network with their chosen VLAN IDs.
+  - Does the current design support subnet overlap between different VLANs?
+    - the uplink router(s) may support this (same IP in 2 different VLANs would map to a different SNAT IP)
+    - not covered by the current design, maybe not a very realistic use case (maybe we can assume that if one wants to use Egress, there is no other SNAT happening for the traffic, or at least no need to share Egress IPs across VLANs)
+  - The packet mark logic has not changed compared to the current Egress implementation; a specific packet mark maps to a specific Egress IP, and now also to a specific route table.
+* This was our last meeting of the year! Thanks for a great year 2023, and we are looking forward to 2024.
+
+## Recording
+
+[Antrea Community Meeting 12/19/2023](https://youtu.be/q3vaVzzH6WM)
+
 # December 4, 2023
 
 ## Minutes
