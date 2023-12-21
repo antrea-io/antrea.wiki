@@ -10,7 +10,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
   - The CNCF gave us some feedback during our annual review that we should update the ROADMAP.
   - Multiple items were either already completed or no longer planned; some new items were missing.
   - PR will be merged in early Jan, please review / leave comments before then.
-* VLAN tagging - slides to be posted soon
+* VLAN tagging for Egress - see [slides](https://downloads.antrea.io/community/12_2023-egress-vlan.pdf)
   - How many VLAN sub-interfaces can be created for a given parent interface? Not sure, but this is unlikely to be an actual limitation compared to the limit on the number of route tables (~250).
     - we only need one sub-interface per subnet, and we currently limit the number of subnets to 20
   - 1-1 mapping between subnet and route table.
