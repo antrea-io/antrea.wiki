@@ -2,6 +2,16 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 2, 2024
+
+## Minutes
+
+* Antrea v1.15 release status update
+
+## Recording
+
+[Antrea Community Meeting 01/02/2024](https://youtu.be/DdsH9pvdKJs)
+
 # December 19, 2023
 
 ## Minutes
