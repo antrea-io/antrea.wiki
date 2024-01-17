@@ -2,6 +2,30 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 16, 2024
+
+## Minutes
+
+* Splitting up Agent and Controller container images to reduce their size - see [slides](https://downloads.antrea.io/community/01_2024-split-container-images.pdf)
+  - The claimed size reduction for the antrea-agent image (300MB) seems a bit too extreme, given that only the antrea-controller binary (~100MB) was removed.
+  - Need to double check and compare size of unified image vs sizes of dedicated / split images.
+  - Could we have a shared layer for antctl binary across both images (antrea-agent & antrea-controller)?
+  - Our antctl binary seems to be excessively large (100MB). Binaries from other projects tend to be smaller even when they provide more features. For example, kubectl is only around 50MB. Maybe we can investigate how to reduce the size of binaries.
+* Increase minimum version requirement for K8s - see [#5879](https://github.com/antrea-io/antrea/issues/5879)
+  - Currently we require K8s 1.16, and we were planning to start requiring K8s 1.19.
+  - If we decide to require a recent K8s version (more recent than K8s 1.19), we probably need to check with users and check which K8s versions are still supported by cloud-managed K8s services.
+  - Current plan is to be conservative and increase it to K8s 1.19 for the next Antrea release (post v1.15).
+* Antrea v2.0 release - see [#4832](https://github.com/antrea-io/antrea/issues/4832)
+  - There is no strong reason to bump up the major version number to v2: no significant breaking change, no massive architectural change.
+  - There is also no strong reason *not* to do it; Antrea is not a library.
+  - We have graduated some features to GA, and we have deprecated some APIs; that could be reason enough.
+  - There are some remaining API changes we may want to do before 2.0 (e.g., change subnet definition in IPPool CRD), as well as some configuration changes?
+  - So the current plan is for Antrea v1.15 to be the last 1.X minor release; after that we will move to 2.X.
+
+## Recording
+
+[Antrea Community Meeting 01/16/2024](https://youtu.be/w_SZwEPXK4s)
+
 # January 2, 2024
 
 ## Minutes
