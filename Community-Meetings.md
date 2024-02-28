@@ -2,6 +2,27 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# February 26, 2024
+
+## Minutes
+
+* E2e testing for the Flexible IPAM feature using Kind - see [slides](https://downloads.antrea.io/community/02_2024-flexible-ipam-e2e-testing.pdf)
+  - Is a separate Docker bridge really required for Flexible IPAM testing? Probably not, it was done this way because the e2e test cases assume that the K8s Nodes are all in a certain subnet, but that can be changed. Should be similar to Egress VLAN testing, which uses the default Kind docker bridge.
+  - Static routes installed manually on the test machine are for return traffic to the Pod primary network interface; typical requirement in noEncap mode. These routes are not specific to the Flexible IPAM feature.
+* Proposal for BGP support in Antrea - see [slides](https://downloads.antrea.io/community/02_2024-bgp-support-proposal.pdf)
+  - We could simplify the API by removing Service & Namespace selectors, unless there is a use case for them. We could have a boolean toggle for each IP type to advertise, with no granular filtering.
+  - Service IPs (LoadBalancerIPs, ExternalIPs) can be advertise from all Nodes. kube-proxy or AntreaProxy (proxyAll) can then load-balance the traffic to a Service endpoint. With ECMP (BGP multi-path), ingress Service traffic can be load-balanced across a set of Nodes.
+  - What's the use case for applying multiple BGP policies to the same Node, with different (local) ASNs? Advertise a different set of IP addresses to different peers.
+  - Need to confirm that go-bgp is the right choice for us (performance / feature set).
+  - There should be no extra config required on our side to enable ECMP for Services.
+  - For Services with Local ExternalTrafficPolicy, we will only advertise Service IPs from Nodes with at least one local Service endpoint.
+  - How quick is BGP convergence when an Egress IP is re-assigned to another Node?
+  - Users will need to use consistent Node selectors for BGPPolicies and Egress ExternalIPPools (same for Services with Local ExternalTrafficPolicy).
+
+## Recording
+
+[Antrea Community Meeting 02/26/2024](https://youtu.be/Yo_JMMv3hRU)
+
 # January 16, 2024
 
 ## Minutes
