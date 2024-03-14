@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# March 11, 2024
+
+## Minutes
+
+* Running concurrent CI jobs on the same VM using different Kind clusters - see [slides](https://downloads.antrea.io/community/03_2024-multiple-ci-jobs-per-vm.pdf)
+  - We had a discussion about running Kind-in-Kubernetes instead (similar to what K8s does for CI, with Prow)
+  - The 2 approaches aim to solve the same issue (better utilization of CI resources), so we don't really need both capabilities
+  - The current approach (concurrent CI Kind jobs on the same VM) is almost ready; we will investigate the other approach (Kind-in-Kubernetes) after rolling that one out, and see if it provides additional value
+  - The ability to run multiple Kind test jobs on one machine may be useful for local development as well
+  - Initial concern that this would be complex to achieve was expressed in the issue, but we may have overestimated the complexity
+* Update on BGPPolicy API design - see [design doc](https://docs.google.com/document/d/1z67gCRPXwXnB-Bgg_6FwuJjtdpNgedymekgpR-qlDUs/edit?usp=sharing)
+  - Is there an actual use case for BGPFilter and explicitly excluding IPs, as opposed to just using selectors to select resources for which we want to advertise IPs?
+  - We are not currently looking into learning and installing routes through BGP, only advertising them (the default routing policies will be used).
+  - Do we really have a use case for different BGP configurations / BGP processes / BGP "virtual routers"?
+    - Supported by Cilium, but not by Calico
+    - Most common case is probably single BGP configuration with single local ASN, even single BGP peer to which we advertise all the desired IPs
+    - If we do need multiple BGP configurations in the future, maybe we should just allow multiple BGPPolicy CRs (with different local ASNs) to select the same Node(s). That would just require changing our validation strategy.
+  - If we omit BGP filters and support a single BGP configuration per BGPPolicy instance, we are essentially falling back to "proposal 1".
+  - In the first rollout phase, should we skip selectors and advertise either all IPs of a given type or none of them, based on a boolean toggle?
+    - We had a user request to support selecting specific Service IPs and even Pod IPs (at least at the Namespace level)
+    - If we choose not to add selectors in "phase 1", we should make sure that we design the API to accommodate for selectors in the future (without breaking API backwards-compatibility). For example, an absence of selector would mean "all IPs" (if the boolean is set), while a selector would mean "only IPs which belong to selected resources". If a user does not set the selector, the behavior stays the same.
+  - We plan on using gobgp, but we will make sure that we abstract away the implementation with an interface in case we want to support an alternative implementation in the future.
+
+## Recording
+
+[Antrea Community Meeting 03/11/2024](https://youtu.be/wGxDmKOQth8)
+
 # February 26, 2024
 
 ## Minutes
