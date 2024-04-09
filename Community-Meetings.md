@@ -2,6 +2,24 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# April 8, 2024
+
+## Minutes
+
+* Update on some recent CI enhancements - see [slides](https://downloads.antrea.io/community/04_2024-ci-changes.pdf)
+  - CI testbeds have been moved from VMC (VMware on AWS) to native AWS, new Jenkins URL is jenkins.antrea.io
+  - Ongoing work to migrate additional jobs to CAPA / AWS and run more jobs in Kind
+  - Windows Docker jobs are being removed (starting with Antrea v2.0, we will officially only support containerd for Windows Nodes)
+    - updated trigger phrases for Windows CI jobs
+  - All test images are being transitioned from Harbor to DockerHub (transition has already been completed for user-facing images)
+* Update on Antrea releases
+  - We have recently released 1.15.1, 1.14.3, 1.13.4 (last patch release for 1.13.x)
+  - Upcoming v2.0 release at the end of the month, more code reviews needed!
+
+## Recording
+
+[Antrea Community Meeting 04/08/2024](https://youtu.be/NAmxyZUTowQ)
+
 # March 11, 2024
 
 ## Minutes
