@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# April 22, 2024
+
+## Minutes
+
+* A proposal for a composable scale-testing framework - see [slides](https://downloads.antrea.io/community/04_2024-scale-testing-framework.pdf)
+  - The framework should be extensible so that we can easily scale test new features in the future; there is ongoing work to use this framework to perform scale testing of the Egress feature.
+  - The current PR (https://github.com/antrea-io/antrea/pull/5772) includes test scenarios for NetworkPolicy realization and Service realization.
+  - Framework supports a mix of real worker Nodes and antrea-agent simulators (cluster needs to be created and CNI needs to be installed ahead of time).
+  - The framework itself is not specific to the Antrea CNI: K8s NetworkPolicy scale testing can be performed on all CNIs which implement the NetworkPolicy API. However, some test cases / steps are Antrea-specific and need to be skipped / disabled for other CNIs.
+  - The framework can deploy kube-state-metrics + Prometheus + Grafana for metrics collection / visualization.
+  - Graphs used to show results should use a linear scale, otherwise results are confusing / misleading.
+
+## Recording
+
+[Antrea Community Meeting 04/22/2024](https://youtu.be/K7O-lhuwnA8)
+
 # April 8, 2024
 
 ## Minutes
