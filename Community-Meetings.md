@@ -2,6 +2,20 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 6, 2024
+
+## Minutes
+
+* Technical discussion around possible implementation for proxyAll when kube-proxy is still present.
+  - See [#6232](https://github.com/antrea-io/antrea/issues/6232)
+* LFX mentorship term is coming to an end.
+  - We plan to have mentees do a quick presentation of their work at the next community meeting.
+  - All 3 mentees may not be able to make it, in which case we will ask them to prepare a short video recording and we will play it during the meetings, and mentors will field questions.
+
+## Recording
+
+No meeting recording available for this week.
+
 # April 22, 2024
 
 ## Minutes
