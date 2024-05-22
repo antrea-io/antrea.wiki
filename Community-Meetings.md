@@ -2,6 +2,32 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 20, 2024
+
+## Minutes
+
+* End-of-term presentation from all 3 mentees for this iteration of the LFX mentorship program
+  - Replace deprecated bincover with golang built-in coverage profiling tool - [#4962](https://github.com/antrea-io/antrea/issues/4962) - [@shikharish](https://github.com/shikharish)
+    - see slides (to be added)
+  - Node latency monitoring tool - [#5514](https://github.com/antrea-io/antrea/issues/5514) - [IRONICBo](https://github.com/IRONICBo)
+    - see slides (to be added) and watch demo included in meeting recording
+    - we send ICMP echo request messages to other Nodes and process their replies, but we are not in charge of replying to requests (the OS takes care of it)
+    - it may be a good idea to spread out the ICMP echo request messages over the configured interval, to avoid bursts
+    - we will remove "same Node" latency measurement (Node pings itself) to avoid confusion
+  - Pre and Post-installation checks with antctl - [#6061](https://github.com/antrea-io/antrea/issues/6061) [#6153](https://github.com/antrea-io/antrea/issues/6153) - [kanha-gupta](https://github.com/kanha-gupta)
+    - watch demo included in meeting recording
+    - refer to Kanha's [blog post](https://medium.com/@kanhag4163/experience-of-lfx-mentorship-for-cncf-antrea-62d428b0bfac)
+    - could we run some more advanced tests for specific features (e.g., AntreaIPAM)?
+      - at the moment we run tests that should always work, regardless of the configuration in which Antrea is deployed
+      - we could check the configuration, and run some feature-specific tests; one suggestion was to validate encryption when Wireguard is enabled
+      - we want tests to run quickly (no more than a couple of minutes), and we don't want to duplicate existing e2e tests
+    - in the future, we want to enhance pre-installation checks so that they are consistent with the intended user configuration
+  - A big thanks to all mentees and mentors!
+
+## Recording
+
+[Antrea Community Meeting 04/20/2024](https://youtu.be/g9TCBMz_KHY)
+
 # May 6, 2024
 
 ## Minutes
