@@ -8,9 +8,9 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 * End-of-term presentation from all 3 mentees for this iteration of the LFX mentorship program
   - Replace deprecated bincover with golang built-in coverage profiling tool - [#4962](https://github.com/antrea-io/antrea/issues/4962) - [@shikharish](https://github.com/shikharish)
-    - see slides (to be added)
+    - see [slides](https://downloads.antrea.io/community/05_2024-lfx-bincover-replacement.pdf)
   - Node latency monitoring tool - [#5514](https://github.com/antrea-io/antrea/issues/5514) - [IRONICBo](https://github.com/IRONICBo)
-    - see slides (to be added) and watch demo included in meeting recording
+    - see [slides](https://downloads.antrea.io/community/05_2024-lfx-node-latency-monitoring.pdf) and watch demo included in meeting recording
     - we send ICMP echo request messages to other Nodes and process their replies, but we are not in charge of replying to requests (the OS takes care of it)
     - it may be a good idea to spread out the ICMP echo request messages over the configured interval, to avoid bursts
     - we will remove "same Node" latency measurement (Node pings itself) to avoid confusion
