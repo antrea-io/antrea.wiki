@@ -39,7 +39,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 ## Recording
 
-[Antrea Community Meeting 04/20/2024](https://youtu.be/g9TCBMz_KHY)
+[Antrea Community Meeting 05/20/2024](https://youtu.be/g9TCBMz_KHY)
 
 # May 6, 2024
 
