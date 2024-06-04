@@ -2,6 +2,19 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# June 3, 2024
+
+## Minutes
+
+* Replacing nanoserver (Windows Server 2019) with hpc (HostProcess Container) as the base container image for antrea-agent on Windows.
+  - See [slides](https://downloads.antrea.io/community/06_2024-windows-hpc-image-for-antrea-agent.pdf)
+  - Many benefits including broader compatibility with the Windows Node OS, image size, build time, build simplicity (image can even be built on Linux).
+  - The image can only be run as HostProcess Containers; this is not really an issue now that we only support containerd on Windows Nodes.
+
+## Recording
+
+[Antrea Community Meeting 06/03/2024](https://youtu.be/IDEVGv1c03A)
+
 # May 20, 2024
 
 ## Minutes
