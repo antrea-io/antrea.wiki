@@ -2,6 +2,30 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# June 17, 2024
+
+## Minutes
+
+* Egress support for Antrea networkPolicyOnly mode.
+  - The feature request if for networkPolicyOnly mode, but the proposal could apply to other modes such as encap and hybrid.
+  - When using networkPolicyOnly mode, Antrea is chained with another "arbitrary" primary CNI responsible for IPAM / routing; in this experiment, Calico was used as the primary CNI.
+  - Calico SNAT rules are always enforced first (the Calico agent periodically enforces this), preventing Egress SNAT rules installed by Antrea from taking effect; we have to find a way to disable this behavior. No solution has been found yet.
+  - We need to ensure a symmetric path for return Egress traffic, which is not straightforward but possible using policy routing and OVS learned flows. 
+  - The experiment used the iptables Calico datapath, not clear if Egress is even possible when using the eBPF datapath.
+* Should we add an `except` field for `ipBlock` in Antrea native policies?
+  - See issue [#6428](https://github.com/antrea-io/antrea/issues/6428)
+  - Implementing this requires "expanding" the cidrs manually: the `ipBlock` cidr needs to be broken up into individual non-contiguous cidrs, and we need to install OVS policy flows for each one.
+  - We already do this today for K8s NetworkPolicy, as it is supported by this API. So from an implementation perspective, it should not be difficult.
+  - Consensus is that we should accept this feature request and provide this functionality.
+* Should we add support for `NotSelf` / `NotSameLabel` matching for Antrea native policies?
+  - See issue [#6424](https://github.com/antrea-io/antrea/issues/6424)?
+  - While we acknowledge that this is a valid use case and that it would be convenient for users, there is risk in implementing this and it would be costly to implement with our current system.
+  - We may come up with a different more convenient way to efficiently provide namespace / org isolation in the future.
+
+## Recording
+
+[Antrea Community Meeting 06/17/2024](https://youtu.be/hp5hj6QfnRg)
+
 # June 3, 2024
 
 ## Minutes
