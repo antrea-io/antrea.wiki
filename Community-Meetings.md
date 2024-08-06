@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# July 29, 2024
+
+## Minutes
+
+* Review of open feature requests from end users
+  - [#6544](https://github.com/antrea-io/antrea/issues/6544): Add `--random-fully` to SNAT iptables rules
+    - Consensus is that this should be done and can help with some issues, unsure what is the best way to expose it in the configuration (one global flag vs. one flag per feature vs. one flag for Node SNAT + Egress CRD annotation / field)
+    - K8s itself uses `--random-fully` by default for SNAT rules
+  - [#6567](https://github.com/antrea-io/antrea/issues/6567): Support BGP confederation
+    - Useful to avoid having to build a full-mesh of iBGP routers
+    - Complements route reflectors?
+    - Passthrough configuration to gobgp, should be straightforward to implement (but maybe harder to test)
+  - Ability to load-balance egress traffic for a given workload between multiple Egress IPs (ideally assigned to different Nodes)
+    - Issue not created yet
+    - Could be related to [#5252](https://github.com/antrea-io/antrea/issues/5252)
+    - Multiple Egress IPs per Egress resource better than multiple Egresses (each with one Egress IP) applied to the same workload
+    - How would we handle traffic rebalancing? We should avoid breaking existing connections.
+  - [#6562](https://github.com/antrea-io/antrea/issues/6562): Windows installation script doesn't handle non-English system locales
+    - We should handle this case, but we have yet to find a good way of doing it
+    - We depend on `pnputil.exe /enum-drivers` (no suitable alternative), for which the output is not structured and depends on the system locale
+    - Fair to assume that the problem doesn't exist when the script is run from the antrea-agent-windows container?
+    - No reliable way to change the system locale temporarily for the PowerShell session?
+
+## Recording
+
+[Antrea Community Meeting 07/29/2024](https://youtu.be/IBnUwFHvyHg)
+
 # July 15, 2024
 
 ## Minutes
