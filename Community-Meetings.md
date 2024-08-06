@@ -2,6 +2,17 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# July 15, 2024
+
+## Minutes
+
+* Antrea v2.1 release update
+  - Release delayed by one week because some BGP PRs are still undergoing review and a NodePortLocal bug has to be addressed.
+
+## Recording
+
+[Antrea Community Meeting 07/15/2024](https://youtu.be/8UUpSwbKdxs)
+
 # June 17, 2024
 
 ## Minutes
