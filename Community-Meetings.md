@@ -2,6 +2,18 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 12, 2024
+
+## Minutes
+
+* Results of "Antrea longevity test"
+  - Antrea is deployed to a cluster with "realistic" workloads, and various metrics are monitored over a long period of time
+  - We would like to run this test prior to every release, but it is unclear how realistic that is (time-consuming)
+
+## Recording
+
+[Antrea Community Meeting 08/12/2024](https://youtu.be/vTpKLI8KW0c)
+
 # July 29, 2024
 
 ## Minutes
