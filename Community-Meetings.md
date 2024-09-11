@@ -2,6 +2,19 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# September 9, 2024
+
+## Minutes
+
+* Overview of Antrea v2.2 release, planned for end of October
+* Invalid implementation of `enableLogging` for L7 NetworkPolicies - see [#6636](https://github.com/antrea-io/antrea/issues/6636)
+  - Current proposal is to always include a packet dump in alert events which are logged by the default reject rules. This can be achieved with the "global" Suricata configuration (so it will not be per policy rule). We will evaluate the impact on performance (requests per second that can be handled by the engine), and if there is a noticeable impact, we will introduce an antrea-agent configuration parameter to control this instead of enabling it in Suricata unconditionally.
+  - We can still keep `enableLogging` for L7 NetworkPolicies: the (L4) connections are logged to `/var/log/antrea/networkpolicy/np.log`, with the `Redirect` action (no application-layer metadata).
+
+## Recording
+
+[Antrea Community Meeting 09/09/2024](https://youtu.be/1fVqGSZkNWM)
+
 # August 12, 2024
 
 ## Minutes
