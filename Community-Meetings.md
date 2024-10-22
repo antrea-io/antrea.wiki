@@ -2,6 +2,32 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# October 21, 2024
+
+## Minutes
+
+* There is an issue with the current zoom link meeting in the README / calendar; we will update to the correct link.
+* Presentation / demo of new `antctl` commands for BGP
+  - Commands to query effective policy, peers, routes
+  - Commands must be executed from the antrea-agent Pod
+  - The `antctl get bgproutes` command returns a list of routes, but does not identify the "origin" of the routes (Pod / Service / Egress). We will add this as a follow-up.
+  - `antctl get bgppolicy` (which retrieves the effective BGPPolicy applied to a Node) currently returns an error (non-zero exit code and error message) when there is no applied BGPPolicy
+    - this behavior may be surprising to some automation tools, hard to distinguish between a request that fails and the absence of effective BGPPolicy
+    - the API returns a 404 (NotFound) if there is no effective BGPPolicy
+    - it was implemented this way because the API request is more similar to a GET ("get the effective policy") than a LIST ("get matching policies")
+    - we could keep the current API behavior but improve the antctl implementation?
+* Migrating Antrea ARM builds from private repository to antrea-io/antrea
+  - See [slides](https://downloads.antrea.io/community/10_2024-antrea-arm-builds.pdf)
+  - See [PR #6486](https://github.com/antrea-io/antrea/pull/6486)
+  - Thanks to some arm64 runners available through the CNC Github Enterprise account, we can start relying on self-hosted arm64 runners, and we can migrate the workflows which build Antrea ARM images and create the Antrea multi-platform manifests to the public antrea-io/antrea repository.
+  - The CNCF provides other compute resources to projects, can we make use of them?
+    - As a sandbox project, we probably have to be "reasonable" in our asks and expectations
+    - We already use some other resources; for example, we have an AWS account where host files and run some CI tests
+
+## Recording
+
+[Antrea Community Meeting 10/21/2024](https://youtu.be/cNB_jaHBE5A)
+
 # September 9, 2024
 
 ## Minutes
