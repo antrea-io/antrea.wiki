@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 4, 2024
+
+## Minutes
+
+* Proposal for a new "proxy" mode for the FlowAggregator
+  - See issue [#6773](https://github.com/antrea-io/antrea/issues/6773).
+  - Goal is to simplify / improve integration with advanced external IPFIX collectors, which are already capable of doing flow aggregation / correlation of records exported by different networking devices in the network path.
+  - In proxy mode, FlowAggregator is stateless, which greatly reduces memory usage.
+  - Both modes of operation are somewhat "standard", there are some (unofficial?) terms to describe both modes of operation.
+  - Plan is to support both modes moving forward as both serve different use cases; small code differences between the 2.
+  - In proxy mode, the FlowAggregator could generate more data (up to 2x); unlikely to be a problem, but we could evaluate the increase in bandwidth usage using some realistic deployment (cluster size, connection rate).
+* Resolving invalid module name for `antrea.io/antrea`
+  - See issue [#6774](https://github.com/antrea-io/antrea/issues/6774)
+  - Importing version v2 of `antrea.io/antrea` is currently broken: Go requires the module name to end with `/v2`, so it should be `antrea.io/antrea/v2`.
+  - Typically, projects which import `antrea.io/antrea` only care about Antrea APIs (so `antrea.io/antrea/pkg/apis`, along with `antrea.io/antrea/pkg/client` for the auto-generated code). However, we "force" them to import all of `antrea.io/antrea`, which has a lot of dependencies.
+  - Two proposed approaches to solve the reported issue and facilitate importing Antrea API definitions: 1) move API definitions (and generated code) to a separate repository, 2) leverage Go workspace support to have multiple modules in the main Antrea repository, which can be imported independently.
+  - There seems to be a small preference for the second approach.
+  - We need a better understanding of the impact on import paths within the Antrea codebase and for projects which import `antrea.io/antrea`. AI(@antoninbas).
+* Update on the upcoming v2.2 release.
+  - The release is late. We have a few open PRs that are still going through review.
+  - Release is currently planned for end of the week (11/08).
+  - The release notes have gone through review and are ready. See [#6766](https://github.com/antrea-io/antrea/pull/6766).
+
+## Recording
+
+[Antrea Community Meeting 11/04/2024](https://youtu.be/F8lm2tCNFqk)
+
 # October 21, 2024
 
 ## Minutes
