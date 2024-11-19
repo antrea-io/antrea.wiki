@@ -2,6 +2,23 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 18, 2024
+
+## Minutes
+
+* We welcome Lan (@luolanzone) to the maintainers team!
+* Presentation and demo of the PacketCapture feature introduced in Antrea v2.2
+  - See [slides](https://downloads.antrea.io/community/11_2024-packet-capture.pdf)
+  - At the moment we only capture packets in one direction (source to destination) and we only support one enforcement point (at the source Pod if present, else at the destination Pod). These are things we want to address in the near future.
+  - By capturing at the source and destination Pod (and possibly at the gateway or "uplink" as well), we can support more advanced troubleshooting. For example, we could quickly identify checksum issues.
+  - Capturing traffic at multiple capture points will probably require creating multiple PacketCapture CRs (one for each capture point), which can be orchestrated by antctl.
+  - antctl support is also something we should add in the near future; antctl can retrieve the pcap file(s) automatically and copy them locally.
+  - The "1 of N Sampling" method may not be super useful for troubleshooting, as one usually wants to see the full history of a conversation, and not all packets are equal in importance (e.g., TCP handshake is what we usually look for).
+
+## Recording
+
+[Antrea Community Meeting 11/18/2024](https://youtu.be/JvN5Q-C_0Ns)
+
 # November 4, 2024
 
 ## Minutes
