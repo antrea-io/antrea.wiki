@@ -2,6 +2,21 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 2, 2024
+
+## Minutes
+
+* Hemant Kumar (@hkiiita) presented the work he did as part of the LFX mentorship program
+  - Hemant contributed 2 significant improvements to the AntreaPolicy FQDN support:
+    - Maintain a TTL value for individual response IPs in the FQDN cache, instead of only one TTL value per FQDN, in order to make the implementation more correct - [#6732](https://github.com/antrea-io/antrea/pull/6732)
+    - Add new `fqdnCacheMinTTL` configuration parameter to force the Agent to cache resolved IPs for a minimum duration, in order to account for applications which cache them for longer than the response TTL - [#6808](https://github.com/antrea-io/antrea/pull/6808)
+  - Check out the meeting recording for a detailed presentation and a demo of `fqdnCacheMinTTL`.
+  - Currently we have no upper bound on the value of `fqdnCacheMinTTL`, and no upper bound on the FQDN cache size.
+
+## Recording
+
+[Antrea Community Meeting 12/02/2024](https://youtu.be/2J3mXwST9Cw)
+
 # November 18, 2024
 
 ## Minutes
