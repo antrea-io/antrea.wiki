@@ -2,6 +2,22 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# December 16, 2024
+
+## Minutes
+
+* CI improvement: running multiple concurrent CI jobs using Kind clusters, in the same VM.
+  - Required support for custom build tags to avoid conflicts between concurrent jobs.
+  - Some e2e tests use a static "external" IP, to test features such as Egress & BGP. This may create issues when trying to run concurrent jobs on the same machine. We could parametrize the external IP(s), in order to avoid such issues.
+  - We talked about the possibility of using Prow (Docker-in-Docker) instead in the past. Maybe this should still be investigated?
+* We opened multiple issues for improvements to the PacketCapture feature; most of them have no assignee and can be picked up by new contributors.
+  - We may use some of them for the next LFX mentorship term.
+* There will be no meeting in 2 weeks (last week of December).
+
+## Recording
+
+[Antrea Community Meeting 12/16/2024](https://youtu.be/SMBsqtJ0Xt0)
+
 # December 2, 2024
 
 ## Minutes
