@@ -2,6 +2,20 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# January 13, 2025
+
+## Minutes
+
+* First meeting of 2025! Welcome back everyone!
+* Proposal to address issue [#6854](https://github.com/antrea-io/antrea/issues/6854): L7NetworkPolicies do not work correctly for Pod-to-Service traffic
+  - 2 proposals were presented: the 1st one relies on learned OVS flows, while the 2nd one relies on an additional `ct` action (to get conntrack information without performing reverse DNAT yet).
+  - We seem to have consensus for the 2nd proposal, which is much simpler and requires fewer changes to the OVS pipeline.
+  - The extra `ct` action may have a small impact on performance and will apply to all flows. The new flows should only be installed if a) the L7NetworkPolicy feature gate is enabled, and b) at least one L7NetworkPolicy is applied locally on the Node.
+
+## Recording
+
+[Antrea Community Meeting 01/13/2025](https://youtu.be/K1GCD0z3H9s)
+
 # December 16, 2024
 
 ## Minutes
