@@ -8,6 +8,7 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 * First meeting of 2025! Welcome back everyone!
 * Proposal to address issue [#6854](https://github.com/antrea-io/antrea/issues/6854): L7NetworkPolicies do not work correctly for Pod-to-Service traffic
+  - See [slides](https://downloads.antrea.io/community/01_2025-L7NetworkPolicy-issue-6854.pdf)
   - 2 proposals were presented: the 1st one relies on learned OVS flows, while the 2nd one relies on an additional `ct` action (to get conntrack information without performing reverse DNAT yet).
   - We seem to have consensus for the 2nd proposal, which is much simpler and requires fewer changes to the OVS pipeline.
   - The extra `ct` action may have a small impact on performance and will apply to all flows. The new flows should only be installed if a) the L7NetworkPolicy feature gate is enabled, and b) at least one L7NetworkPolicy is applied locally on the Node.
