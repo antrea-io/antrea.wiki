@@ -2,6 +2,28 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# March 10, 2025
+
+## Minutes
+
+* Inconsistent fallback behavior between "static Egress" and "HA Egress" in case of datapath issue (Egress IP not assigned to any Node)
+  - For static Egress, if the IP is not assigned to any Node, Egress traffic is dropped
+  - For Egress HA, if the IP cannot be assigned to any Node (no Node is selected), Egress traffic will go through (local) Node SNAT
+  - Proposal is to make the behavior configurable, so that users can choose the fallback behavior they want: drop traffic or perform Node SNAT
+  - Describe the desired fallback behavior explicitly as a string type alias, do not use a boolean in the API
+  - Behavior should at least be consistent for both types of Egresses
+  - Do we really need the ability to fallback to local Node SNAT? Or is it good enough to drop the traffic consistently when the Egress IP is not assigned / cannot be assigned?
+* Review of open issues reported by end users
+  - Add nodeSelector field to ClusterGroup API - [#7040](https://github.com/antrea-io/antrea/issues/7040)
+    - this is the only selector field that is available in ACNP without also being available in ClusterGroup
+  - Support multiple Egress IPs per Egress - [#6591](https://github.com/antrea-io/antrea/issues/6591)
+    - needs a more comprehensive follow-up discussion at a future community meeting
+  - ...
+
+## Recording
+
+[Antrea Community Meeting 03/10/2025](https://youtu.be/KTkRtgOB-uY)
+
 # January 13, 2025
 
 ## Minutes
