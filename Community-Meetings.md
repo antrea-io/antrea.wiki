@@ -2,6 +2,33 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# April 7, 2025
+
+## Minutes
+
+* Add `k8s.v1.cni.cncf.io/network-status` annotation to Pods with secondary network interfaces (e.g., to report the assigned IP addresses)
+  - see [slides](https://downloads.antrea.io/community/04_2025-SecondaryNetwork-status-annotation.pdf) and live demo
+* New protocol-specific filters for the PacketCapture API
+  - PR [#7070](https://github.com/antrea-io/antrea/pull/7070): filter based on TCP flags
+  - new [proposal](https://docs.google.com/presentation/d/13Egcg4Qjfn-xZYIN6Tj3mC3HNLWFlAgR5cySKYMzktY/edit?usp=sharing) to support filtering ICMP packets based on the ICMP type / code
+  - when we add new fields to the PacketCapture API, the Antrea Agent needs new logic to convert the user intent to the correct BPF code.
+  - should we let users provide a human-readable string for the ICMP type, instead of the numerical value (e.g., `echo-request`, `echo-reply`)?
+    - maybe we could use the `IntOrString` type from apimachinery?
+    - the tcpdump CLI supports string "aliases" for these well-known ICMP types
+    - maybe we could stick to numerical values in the API, but support these aliases in antctl
+    - Aryan will come up with an alternative proposal
+* Graduating SecondaryNetwork feature to Beta - [#7065](https://github.com/antrea-io/antrea/issues/7065)
+  - still a few gaps that need to be addressed
+  - we are currently not handling deletion of (or updates to) a NetworkAttachmentDefinition resource
+  - we should not promote SecondaryNetwork to Beta without also promoting AntreaIPAM to Beta, since the former uses the latter
+  - we are not respecting the VLAN configuration for SRIOV interfaces - [#7110](https://github.com/antrea-io/antrea/issues/7110)
+    - requires access to the PF, may only be available on bare metal Nodes?
+  - Multus does not handle updates after creation because of how it's implemented (CNI), but the Antrea SecondNetwork implementation can support updates as it is implemented as a K8s controller (which watches for Pod / NetworkAttachmentDefinition updates).
+
+## Recording
+
+[Antrea Community Meeting 04/07/2025](https://youtu.be/J02PpxKxsGw)
+
 # March 10, 2025
 
 ## Minutes
