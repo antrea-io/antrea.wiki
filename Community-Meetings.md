@@ -2,6 +2,17 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# April 21, 2025
+
+## Minutes
+
+- Review of future improvements to the FlowAggregator / FlowExporter
+  - see [issues](https://github.com/antrea-io/antrea/issues?q=is%3Aissue%20state%3Aopen%20label%3Aarea%2Fflow-visibility%2Faggregator%2Carea%2Fflow-visibility%2Fexporter%20)
+
+## Recording
+
+[Antrea Community Meeting 04/21/2025](https://youtu.be/G_fowF4-rEc)
+
 # April 7, 2025
 
 ## Minutes
