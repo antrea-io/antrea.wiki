@@ -2,11 +2,25 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 19, 2025
+
+## Minutes
+
+* L4 filters for PacketCapture - LFX Mentorship presentation by [@AryanBakliwal](https://github.com/AryanBakliwal)
+  - Changes covered PacketCapture API (CRD) / BPF-based implementation / `antctl packetcapture` command
+  - Support for TCP flags and ICMP type / code
+  - ICMP type names are taken from tcpdump
+  - Check out video recording for presentation and demo!
+
+## Recording
+
+[Antrea Community Meeting 05/19/2025](https://youtu.be/RVwxmCi4HD8)
+
 # May 5, 2025
 
 ## Minutes
 
-- Reconcile secondary network OVS ports after Agent restart.
+* Reconcile secondary network OVS ports after Agent restart.
   - For example, secondary network interfaces can now be properly deleted after an Agent restart.
 
 ## Recording
