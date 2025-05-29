@@ -2,6 +2,17 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# May 5, 2025
+
+## Minutes
+
+- Reconcile secondary network OVS ports after Agent restart.
+  - For example, secondary network interfaces can now be properly deleted after an Agent restart.
+
+## Recording
+
+[Antrea Community Meeting 05/05/2025](https://youtu.be/taW6IFjr8UY)
+
 # April 21, 2025
 
 ## Minutes
