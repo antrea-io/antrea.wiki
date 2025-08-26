@@ -2,6 +2,29 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# August 25, 2025
+
+## Minutes
+
+* Proposal to accelerate host networking - see [slides](https://downloads.antrea.io/community/08_2025-accelerate-host-network-traffic.pdf)
+  - Applicable to different types of traffic, e.g., Pod-to-Pod in noEncap mode and External-to-NodePort in all modes (when proxyAll is enabled)
+  - 2 solutions considered: one based on TC and one based on the nftables fastpath (flowtables)
+  - The TC solution is more complex and it applies to fewer types of traffic
+  - The TC solution requires knowledge of the MAC address of the transport interface for each Node; we already have that requirement for the Windows datapath and we use an annotation on the Node resource
+  - For the TC solution, we can use the global cluster Pod CIDR to avoid one rule per Node (performance may degrade quickly otherwise)
+  - For the flowtables solution we can use a set to store all remote Pod CIDRs (or alternatively the global Pod CIDR if available)
+  - Possible interference with kube-proxy when run in nftables mode; more generally, kube-proxy in nftables mode may conflict with proxyAll
+  - The flowtables solution may require a more recent Linux kernel version (can add check to antrea-agent)
+  - flowtables performs better for long-running / stream connections, but not as well for RPC-type connections; benchmark results for TCP_CRR (RPC) with flowtables are actually worse than without any acceleration for External-to-NodePort
+  - For now, we may want to enable flowtables for Pod-to-Pod / Pod-to-Service in noEncap mode, and skip the other types of traffic; we should be able to do that unconditionally without any downside
+  - We may want to run benchmarks on a more stable machine; Hongliang will open a PR so we can have a test build
+* Migration from Dependabot to Renovate - LFX Mentorship presentation by [@ghadeer-elsalhawy](https://github.com/ghadeer-elsalhawy)
+  - Check out the video recording for the presentation!
+
+## Recording
+
+[Antrea Community Meeting 08/25/2025](https://youtu.be/Jhczt3gnFPM)
+
 # May 19, 2025
 
 ## Minutes
