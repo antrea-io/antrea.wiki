@@ -2,6 +2,21 @@ Agenda, Minutes & Recordings for Antrea Community Meetings
 
 [YouTube Playlist](https://www.youtube.com/playlist?list=PLuzde2hYeDBdw0BuQCYbYqxzoJYY1hfwv)
 
+# November 10, 2025
+
+## Minutes
+
+* New CRD (`FlowExporterDestination`) for configuring destinations dynamically in the FlowExporter (Agent)
+  - This will enable us to 1) support multiple destinations, 2) enable / disable flow export dynamically without having to restart the Agent
+  - See recording for presentation and demo
+* Support for External-to-Pod flows in the FlowExporter
+  - This is the one flow type we are still not supporting
+  - See recording for presentation and demo
+
+## Recording
+
+[Antrea Community Meeting 11/10/2025](https://youtu.be/PvxnYFIocu0)
+
 # August 25, 2025
 
 ## Minutes
